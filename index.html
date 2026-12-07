@@ -32,11 +32,11 @@
 
   <style>
     html, body {
-      height: 100%;
+      min-height: 100%;
     }
     body {
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(env(safe-area-inset-bottom) + 4.25rem);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 4.5rem);
       -webkit-tap-highlight-color: transparent;
     }
     input[type="time"], input[type="date"], input[type="number"] {
@@ -140,8 +140,8 @@
     </div>
   </header>
 
-  <!-- Main Content calibrato per iPhone 17 Pro senza scroll -->
-  <main class="max-w-lg w-full mx-auto px-4 pt-3 flex-1 flex flex-col justify-between">
+  <!-- Main Content -->
+  <main class="max-w-lg w-full mx-auto px-4 pt-3 flex-1 flex flex-col">
 
     <!-- ===================================================================== -->
     <!-- TAB 1: CALCOLA GUADAGNO                                               -->
@@ -351,9 +351,9 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 3: STORICO & IMPOSTAZIONI                                         -->
+    <!-- TAB 3: STORICO & IMPOSTAZIONI (SCROLL COMPLETO SOPRA LA BARRA)       -->
     <!-- ===================================================================== -->
-    <section id="tab-history" class="hidden space-y-3 pb-2">
+    <section id="tab-history" class="hidden space-y-3 pb-28">
 
       <div class="rounded-3xl bg-slate-900 text-white p-4 shadow-lg border border-slate-800 space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -438,6 +438,8 @@
           </div>
         </div>
       </div>
+
+      <div class="h-6"></div>
     </section>
 
   </main>
@@ -1140,6 +1142,7 @@
           nav.className = 'flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 font-medium text-xs transition';
         }
       });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function getTodayISO() {
