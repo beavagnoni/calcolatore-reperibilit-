@@ -31,9 +31,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    html, body {
+      height: 100%;
+    }
     body {
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(env(safe-area-inset-bottom) + 3.75rem);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 4.25rem);
       -webkit-tap-highlight-color: transparent;
     }
     input[type="time"], input[type="date"], input[type="number"] {
@@ -60,7 +63,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans selection:bg-emerald-500 selection:text-white">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans selection:bg-emerald-500 selection:text-white flex flex-col">
 
   <!-- Toast / Nuvoletta centrale di notifica -->
   <div id="toast" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 scale-95 w-[86%] max-w-xs">
@@ -103,155 +106,157 @@
     </div>
   </div>
 
-  <!-- Header Compatto -->
-  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-3.5 py-2">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 py-2.5">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-sm shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-sm shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
           </svg>
         </div>
 
         <div class="min-w-0">
-          <div class="flex items-center gap-1">
+          <div class="flex items-center gap-1.5">
             <svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0 coin-clink-left" aria-hidden="true">
               <path d="M4 7 C2 10, 2 16, 4 19" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" />
               <circle cx="15" cy="14" r="9.5" fill="#facc15" stroke="#0f172a" stroke-width="2" />
               <text x="15" y="17.2" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">€</text>
             </svg>
-            <h1 class="text-base font-extrabold tracking-tight leading-none truncate">Quanto vale il mio tempo?</h1>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none truncate">Quanto vale il mio tempo?</h1>
             <svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0 coin-clink-right" aria-hidden="true">
               <circle cx="13" cy="14" r="9.5" fill="#fbbf24" stroke="#0f172a" stroke-width="2" />
               <text x="13" y="17.2" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">€</text>
               <path d="M24 9 C26 12, 26 17, 24 20" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
             </svg>
           </div>
-          <p id="header-clock" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5">--:--</p>
+          <p id="header-clock" class="text-xs text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5">--:--</p>
         </div>
       </div>
 
-      <div id="festivo-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 shrink-0">
+      <div id="festivo-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 shrink-0">
         Festivo • 24h
       </div>
     </div>
   </header>
 
-  <!-- Main Content Compatto -->
-  <main class="max-w-lg mx-auto px-3.5 pt-2.5 space-y-2.5">
+  <!-- Main Content calibrato per iPhone 17 Pro senza scroll -->
+  <main class="max-w-lg w-full mx-auto px-4 pt-3 flex-1 flex flex-col justify-between">
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: CALCOLA GUADAGNO (SCHERMATA UNICA SENZA SCROLL)               -->
+    <!-- TAB 1: CALCOLA GUADAGNO                                               -->
     <!-- ===================================================================== -->
-    <section id="tab-calc" class="space-y-2">
+    <section id="tab-calc" class="flex-1 flex flex-col justify-between gap-3 pb-1">
 
-      <!-- Card Risultato Principale Compatta -->
-      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-3.5 shadow-lg border border-slate-700/60">
+      <!-- Card Risultato Principale -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-4 shadow-xl border border-slate-700/60">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Netto stimato</span>
-            <div class="flex items-baseline gap-2 mt-0.5">
-              <span id="calc-net-total" class="text-3xl font-extrabold tracking-tight text-white">--,-- €</span>
-              <span id="calc-subline" class="text-[11px] text-slate-300 truncate">Premi <strong>Calcola</strong></span>
+            <span class="text-[11px] uppercase tracking-wider font-bold text-emerald-400">Guadagno netto stimato</span>
+            <div class="flex items-baseline gap-2.5 mt-0.5">
+              <span id="calc-net-total" class="text-4xl font-extrabold tracking-tight text-white">--,-- €</span>
             </div>
+            <p id="calc-subline" class="mt-1 text-xs text-slate-300">
+              Premi <strong>Calcola</strong> per vedere la stima.
+            </p>
           </div>
 
-          <button id="btn-live-toggle" type="button" onclick="toggleLiveMode()" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600/70 transition flex items-center gap-1.5 shrink-0">
+          <button id="btn-live-toggle" type="button" onclick="toggleLiveMode()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600/70 transition flex items-center gap-1.5 shrink-0">
             <span id="live-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
             <span id="live-text">In corso</span>
           </button>
         </div>
 
         <!-- Barra avanzamento obiettivo in modalità Live -->
-        <div id="live-progress-box" class="hidden mt-2 pt-2 border-t border-slate-700/60 space-y-1">
-          <div class="flex items-center justify-between text-[10px] font-semibold">
-            <span class="text-emerald-300">Obiettivo <span id="live-goal-label">60,00 €</span></span>
+        <div id="live-progress-box" class="hidden mt-3 pt-2.5 border-t border-slate-700/60 space-y-1">
+          <div class="flex items-center justify-between text-[11px] font-semibold">
+            <span class="text-emerald-300">Avanzamento verso <span id="live-goal-label">60,00 €</span></span>
             <span id="live-goal-pct" class="text-white">0%</span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
             <div id="live-goal-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-300" style="width: 0%"></div>
           </div>
-          <p id="live-goal-remaining" class="text-[10px] text-slate-300"></p>
+          <p id="live-goal-remaining" class="text-[11px] text-slate-300"></p>
         </div>
 
-        <!-- Dettaglio 3 Fasce Compatto -->
-        <div class="mt-2.5 pt-2 border-t border-slate-700/70 grid grid-cols-3 gap-1.5 text-center">
-          <div class="bg-white/5 rounded-xl py-1.5 px-1">
-            <p class="text-[10px] text-slate-400 leading-none">Diurno</p>
-            <p id="calc-diurno-time" class="text-[11px] font-bold text-white mt-0.5">--</p>
-            <p id="calc-diurno-net" class="text-[11px] font-semibold text-emerald-400 leading-tight">--,-- €</p>
+        <!-- Dettaglio 3 Fasce -->
+        <div class="mt-3.5 pt-3 border-t border-slate-700/70 grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white/5 rounded-2xl py-2 px-1.5">
+            <p class="text-[10px] text-slate-400 font-medium leading-tight">Diurno</p>
+            <p id="calc-diurno-time" class="text-xs font-bold text-white mt-0.5">--</p>
+            <p id="calc-diurno-net" class="text-xs font-semibold text-emerald-400 mt-0.5">--,-- €</p>
           </div>
-          <div class="bg-white/5 rounded-xl py-1.5 px-1">
-            <p class="text-[10px] text-slate-400 leading-none">Fest/Nott</p>
-            <p id="calc-fn-time" class="text-[11px] font-bold text-white mt-0.5">--</p>
-            <p id="calc-fn-net" class="text-[11px] font-semibold text-emerald-400 leading-tight">--,-- €</p>
+          <div class="bg-white/5 rounded-2xl py-2 px-1.5">
+            <p class="text-[10px] text-slate-400 font-medium leading-tight">Fest/Nott</p>
+            <p id="calc-fn-time" class="text-xs font-bold text-white mt-0.5">--</p>
+            <p id="calc-fn-net" class="text-xs font-semibold text-emerald-400 mt-0.5">--,-- €</p>
           </div>
-          <div class="bg-white/5 rounded-xl py-1.5 px-1">
-            <p class="text-[10px] text-slate-400 leading-none">Fest Nott</p>
-            <p id="calc-fnotte-time" class="text-[11px] font-bold text-white mt-0.5">--</p>
-            <p id="calc-fnotte-net" class="text-[11px] font-semibold text-emerald-400 leading-tight">--,-- €</p>
+          <div class="bg-white/5 rounded-2xl py-2 px-1.5">
+            <p class="text-[10px] text-slate-400 font-medium leading-tight">Fest Nott</p>
+            <p id="calc-fnotte-time" class="text-xs font-bold text-white mt-0.5">--</p>
+            <p id="calc-fnotte-net" class="text-xs font-semibold text-emerald-400 mt-0.5">--,-- €</p>
           </div>
         </div>
       </div>
 
-      <!-- Controlli Compatti -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-2">
+      <!-- Controlli Principali -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
         <!-- Data + Festivo -->
-        <div class="grid grid-cols-2 gap-2 items-end">
+        <div class="grid grid-cols-2 gap-2.5 items-end">
           <div>
-            <label for="calc-date" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Data turno</label>
-            <input type="date" id="calc-date" onchange="handleDateChange('calc')" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <label for="calc-date" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Data turno</label>
+            <input type="date" id="calc-date" onchange="handleDateChange('calc')" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
-          <button type="button" id="calc-festivo-btn" onclick="toggleManualFestivo('calc')" class="w-full py-1.5 px-2.5 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
-            <span id="calc-festivo-indicator" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <button type="button" id="calc-festivo-btn" onclick="toggleManualFestivo('calc')" class="w-full py-2 px-3 rounded-2xl text-xs font-semibold border transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+            <span id="calc-festivo-indicator" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
             <span>Festivo</span>
           </button>
         </div>
 
         <!-- Ora Inizio -->
         <div>
-          <div class="flex items-center justify-between mb-0.5">
-            <label for="calc-start" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Ingresso</label>
-            <button type="button" onclick="setNowNoCalc('calc-start')" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60">
+          <div class="flex items-center justify-between mb-1">
+            <label for="calc-start" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Ora di ingresso</label>
+            <button type="button" onclick="setNowNoCalc('calc-start')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60">
               Imposta Adesso
             </button>
           </div>
-          <input type="time" id="calc-start" oninput="clearCalcPreviewOnEdit()" onchange="clearCalcPreviewOnEdit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-base font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="time" id="calc-start" oninput="clearCalcPreviewOnEdit()" onchange="clearCalcPreviewOnEdit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <!-- Ora Fine -->
         <div>
-          <div class="flex items-center justify-between mb-0.5">
-            <label for="calc-end" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Uscita <span id="calc-nextday-tag" class="hidden text-amber-600 dark:text-amber-400 font-bold">(+1g)</span></label>
+          <div class="flex items-center justify-between mb-1">
+            <label for="calc-end" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Ora di uscita <span id="calc-nextday-tag" class="hidden text-amber-600 dark:text-amber-400 font-bold">(+1g)</span></label>
             <div class="flex items-center gap-1">
-              <button type="button" onclick="setNowNoCalc('calc-end')" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60">Imposta Adesso</button>
-              <button type="button" onclick="addMinutesToEndNoCalc(15)" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">+15m</button>
-              <button type="button" onclick="addMinutesToEndNoCalc(30)" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">+30m</button>
-              <button type="button" onclick="addMinutesToEndNoCalc(60)" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">+1h</button>
+              <button type="button" onclick="setNowNoCalc('calc-end')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60">Imposta Adesso</button>
+              <button type="button" onclick="addMinutesToEndNoCalc(15)" class="text-xs font-semibold text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">+15m</button>
+              <button type="button" onclick="addMinutesToEndNoCalc(30)" class="text-xs font-semibold text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">+30m</button>
+              <button type="button" onclick="addMinutesToEndNoCalc(60)" class="text-xs font-semibold text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">+1h</button>
             </div>
           </div>
-          <input type="time" id="calc-end" oninput="disableLiveAndClearPreview()" onchange="disableLiveAndClearPreview()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-base font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="time" id="calc-end" oninput="disableLiveAndClearPreview()" onchange="disableLiveAndClearPreview()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <!-- Pronta Disponibilità 12h / 24h -->
-        <div class="grid grid-cols-2 gap-2" id="calc-standby-group">
-          <button type="button" data-val="12" onclick="selectStandby('calc', 12)" class="standby-btn py-1.5 px-2 rounded-xl text-[11px] font-bold border text-center leading-tight transition">
-            12h (1 Turno) • <span id="label-sb-12">12,27 €</span>
+        <div class="grid grid-cols-2 gap-2.5" id="calc-standby-group">
+          <button type="button" data-val="12" onclick="selectStandby('calc', 12)" class="standby-btn py-2 px-2.5 rounded-2xl text-xs font-bold border text-center leading-snug transition">
+            12h (1 Turno)<br><span class="font-normal opacity-80" id="label-sb-12">12,27 €</span>
           </button>
-          <button type="button" data-val="24" onclick="selectStandby('calc', 24)" class="standby-btn py-1.5 px-2 rounded-xl text-[11px] font-bold border text-center leading-tight transition">
-            24h Fest. (2T) • <span id="label-sb-24">24,54 €</span>
+          <button type="button" data-val="24" onclick="selectStandby('calc', 24)" class="standby-btn py-2 px-2.5 rounded-2xl text-xs font-bold border text-center leading-snug transition">
+            24h Festivo (2 Turni)<br><span class="font-normal opacity-80" id="label-sb-24">24,54 €</span>
           </button>
         </div>
 
         <!-- Nota rapida -->
-        <input type="text" id="calc-note" maxlength="60" placeholder="Chiamata al cambio, Domenica, Vigilia di Natale..." class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <input type="text" id="calc-note" maxlength="60" placeholder="Nota rapida: es. Chiamata al cambio, Domenica, Vigilia di Natale..." class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
 
         <!-- Azioni Calcola + Salva -->
-        <div class="grid grid-cols-2 gap-2 pt-0.5">
-          <button type="button" onclick="triggerCalculateEarnings()" class="py-2.5 px-3 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 active:scale-[0.99] text-white font-extrabold text-xs shadow transition flex items-center justify-center gap-1.5">
+        <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+          <button type="button" onclick="triggerCalculateEarnings()" class="py-3 px-3 rounded-2xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 active:scale-[0.99] text-white font-extrabold text-xs shadow transition flex items-center justify-center gap-1.5">
             <span>Calcola</span>
           </button>
-          <button type="button" onclick="saveCurrentShift()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-1.5">
+          <button type="button" onclick="saveCurrentShift()" class="py-3 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-1.5">
             <span>+ Salva turno</span>
           </button>
         </div>
@@ -259,87 +264,87 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: OBIETTIVO GUADAGNO NETTO (COMPATTA)                            -->
+    <!-- TAB 2: OBIETTIVO GUADAGNO NETTO                                      -->
     <!-- ===================================================================== -->
-    <section id="tab-target" class="hidden space-y-2">
+    <section id="tab-target" class="hidden flex-1 flex flex-col justify-between gap-3 pb-1">
 
       <!-- Card Risultato Obiettivo -->
-      <div class="rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-3.5 shadow-lg border border-emerald-700/50">
-        <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-300">Uscita consigliata</span>
-        <div class="flex items-baseline gap-2 mt-0.5">
-          <span id="target-exit-time" class="text-3xl font-extrabold tracking-tight text-white">--:--</span>
-          <span id="target-nextday-badge" class="hidden px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">+1g</span>
+      <div class="rounded-3xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-4 shadow-xl border border-emerald-700/50">
+        <span class="text-[11px] uppercase tracking-wider font-bold text-emerald-300">Orario di uscita consigliato</span>
+        <div class="flex items-baseline gap-2.5 mt-0.5">
+          <span id="target-exit-time" class="text-4xl font-extrabold tracking-tight text-white">--:--</span>
+          <span id="target-nextday-badge" class="hidden px-2 py-0.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">+1g</span>
         </div>
-        <p id="target-summary-text" class="mt-1 text-[11px] text-emerald-100/90 leading-snug">
+        <p id="target-summary-text" class="mt-1 text-xs text-emerald-100/90 leading-snug">
           Imposta ingresso e obiettivo, poi premi <strong>Calcola uscita</strong>.
         </p>
 
-        <div class="mt-2.5 pt-2 border-t border-white/10 grid grid-cols-3 gap-1.5 text-center">
-          <div class="bg-white/5 rounded-xl py-1.5 px-1">
-            <p class="text-[10px] text-emerald-200/70 leading-none">Durata</p>
-            <p id="target-total-dur" class="text-[11px] font-bold text-white mt-0.5">--</p>
+        <div class="mt-3.5 pt-3 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white/5 rounded-2xl py-2 px-1.5">
+            <p class="text-[10px] text-emerald-200/70 leading-tight">Durata</p>
+            <p id="target-total-dur" class="text-xs font-bold text-white mt-0.5">--</p>
           </div>
-          <div class="bg-white/5 rounded-xl py-1.5 px-1">
-            <p class="text-[10px] text-emerald-200/70 leading-none">Diurno / Extra</p>
-            <p id="target-split-dur" class="text-[11px] font-bold text-white mt-0.5">-- / --</p>
+          <div class="bg-white/5 rounded-2xl py-2 px-1.5">
+            <p class="text-[10px] text-emerald-200/70 leading-tight">Diurno / Extra</p>
+            <p id="target-split-dur" class="text-xs font-bold text-white mt-0.5">-- / --</p>
           </div>
-          <div class="bg-white/5 rounded-xl py-1.5 px-1">
-            <p class="text-[10px] text-emerald-200/70 leading-none">Netto</p>
-            <p id="target-actual-net" class="text-[11px] font-bold text-emerald-300 mt-0.5">--,-- €</p>
+          <div class="bg-white/5 rounded-2xl py-2 px-1.5">
+            <p class="text-[10px] text-emerald-200/70 leading-tight">Netto</p>
+            <p id="target-actual-net" class="text-xs font-bold text-emerald-300 mt-0.5">--,-- €</p>
           </div>
         </div>
       </div>
 
-      <!-- Form Obiettivo Compatto -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-2">
-        <div class="grid grid-cols-2 gap-2 items-end">
+      <!-- Form Obiettivo -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
+        <div class="grid grid-cols-2 gap-2.5 items-end">
           <div>
-            <label for="target-date" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Data turno</label>
-            <input type="date" id="target-date" onchange="handleDateChange('target')" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <label for="target-date" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Data turno</label>
+            <input type="date" id="target-date" onchange="handleDateChange('target')" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
-          <button type="button" id="target-festivo-btn" onclick="toggleManualFestivo('target')" class="w-full py-1.5 px-2.5 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
-            <span id="target-festivo-indicator" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <button type="button" id="target-festivo-btn" onclick="toggleManualFestivo('target')" class="w-full py-2 px-3 rounded-2xl text-xs font-semibold border transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+            <span id="target-festivo-indicator" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
             <span>Festivo</span>
           </button>
         </div>
 
         <div>
-          <div class="flex items-center justify-between mb-0.5">
-            <label for="target-start" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Ingresso</label>
-            <button type="button" onclick="setNowNoCalc('target-start')" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60">
+          <div class="flex items-center justify-between mb-1">
+            <label for="target-start" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Ora di ingresso</label>
+            <button type="button" onclick="setNowNoCalc('target-start')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60">
               Imposta Adesso
             </button>
           </div>
-          <input type="time" id="target-start" oninput="clearTargetPreviewOnEdit()" onchange="clearTargetPreviewOnEdit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-base font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="time" id="target-start" oninput="clearTargetPreviewOnEdit()" onchange="clearTargetPreviewOnEdit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <div>
-          <div class="flex items-center justify-between mb-0.5">
-            <label for="target-amount" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Obiettivo netto (€)</label>
+          <div class="flex items-center justify-between mb-1">
+            <label for="target-amount" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Obiettivo netto (€)</label>
             <div class="flex gap-1">
-              <button type="button" onclick="setTargetPreset(40)" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800">40€</button>
-              <button type="button" onclick="setTargetPreset(50)" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800">50€</button>
-              <button type="button" onclick="setTargetPreset(60)" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800">60€</button>
-              <button type="button" onclick="setTargetPreset(80)" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800">80€</button>
-              <button type="button" onclick="setTargetPreset(100)" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800">100€</button>
+              <button type="button" onclick="setTargetPreset(40)" class="px-2 py-0.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">40€</button>
+              <button type="button" onclick="setTargetPreset(50)" class="px-2 py-0.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">50€</button>
+              <button type="button" onclick="setTargetPreset(60)" class="px-2 py-0.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">60€</button>
+              <button type="button" onclick="setTargetPreset(80)" class="px-2 py-0.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">80€</button>
+              <button type="button" onclick="setTargetPreset(100)" class="px-2 py-0.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">100€</button>
             </div>
           </div>
           <div class="relative">
-            <input type="number" step="1" min="1" max="1000" id="target-amount" value="60" oninput="clearTargetPreviewOnEdit()" onchange="clearTargetPreviewOnEdit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl pl-3 pr-8 py-1.5 text-base font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">€</span>
+            <input type="number" step="1" min="1" max="1000" id="target-amount" value="60" oninput="clearTargetPreviewOnEdit()" onchange="clearTargetPreviewOnEdit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl pl-3.5 pr-9 py-2.5 text-lg font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">€</span>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2" id="target-standby-group">
-          <button type="button" data-val="12" onclick="selectStandby('target', 12)" class="standby-btn py-1.5 px-2 rounded-xl text-[11px] font-bold border text-center leading-tight transition">
-            12h (1 Turno) • <span id="label-target-sb-12">12,27 €</span>
+        <div class="grid grid-cols-2 gap-2.5" id="target-standby-group">
+          <button type="button" data-val="12" onclick="selectStandby('target', 12)" class="standby-btn py-2 px-2.5 rounded-2xl text-xs font-bold border text-center leading-snug transition">
+            12h (1 Turno)<br><span class="font-normal opacity-80" id="label-target-sb-12">12,27 €</span>
           </button>
-          <button type="button" data-val="24" onclick="selectStandby('target', 24)" class="standby-btn py-1.5 px-2 rounded-xl text-[11px] font-bold border text-center leading-tight transition">
-            24h Fest. (2T) • <span id="label-target-sb-24">24,54 €</span>
+          <button type="button" data-val="24" onclick="selectStandby('target', 24)" class="standby-btn py-2 px-2.5 rounded-2xl text-xs font-bold border text-center leading-snug transition">
+            24h Festivo (2 Turni)<br><span class="font-normal opacity-80" id="label-target-sb-24">24,54 €</span>
           </button>
         </div>
 
-        <button type="button" onclick="calculateTargetExit()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-extrabold text-xs shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-1.5">
+        <button type="button" onclick="calculateTargetExit()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-extrabold text-xs shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-1.5">
           <span>Calcola uscita</span>
         </button>
       </div>
@@ -348,12 +353,12 @@
     <!-- ===================================================================== -->
     <!-- TAB 3: STORICO & IMPOSTAZIONI                                         -->
     <!-- ===================================================================== -->
-    <section id="tab-history" class="hidden space-y-3">
+    <section id="tab-history" class="hidden space-y-3 pb-2">
 
-      <div class="rounded-2xl bg-slate-900 text-white p-4 shadow-lg border border-slate-800 space-y-3">
+      <div class="rounded-3xl bg-slate-900 text-white p-4 shadow-lg border border-slate-800 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <span class="text-[10px] uppercase tracking-wider font-semibold text-emerald-400">Guadagno Netto Turni Salvati</span>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-emerald-400">Guadagno Netto Turni Salvati</span>
             <p id="hist-total-net" class="text-2xl font-extrabold mt-0.5">0,00 € <span class="text-xs font-normal text-slate-400">netti</span></p>
           </div>
           <select id="hist-month-filter" onchange="renderHistory()" class="bg-slate-800 text-emerald-300 text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -380,7 +385,7 @@
         </div>
       </div>
 
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800">
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-xs font-bold">Elenco Turni Registrati</h2>
           <button type="button" onclick="clearAllHistory()" class="text-xs text-rose-500 hover:underline font-medium">Svuota tutto</button>
@@ -388,7 +393,7 @@
         <div id="history-list" class="space-y-2"></div>
       </div>
 
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-2.5">
         <div class="flex items-center justify-between">
           <h2 class="text-xs font-bold">Parametri Contratto, Maggiorazioni & Indennità</h2>
           <button type="button" onclick="resetSettings()" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">Ripristina</button>
@@ -437,25 +442,25 @@
 
   </main>
 
-  <!-- Bottom Navigation Bar Compatta -->
+  <!-- Bottom Navigation Bar -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800 pb-[env(safe-area-inset-bottom)]">
-    <div class="max-w-lg mx-auto grid grid-cols-3 h-14">
-      <button type="button" onclick="switchTab('calc')" id="nav-calc" class="flex flex-col items-center justify-center gap-0.5 text-emerald-600 dark:text-emerald-400 font-bold text-[11px] transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+    <div class="max-w-lg mx-auto grid grid-cols-3 h-15 py-1">
+      <button type="button" onclick="switchTab('calc')" id="nav-calc" class="flex flex-col items-center justify-center gap-0.5 text-emerald-600 dark:text-emerald-400 font-bold text-xs transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <span>Guadagno</span>
       </button>
 
-      <button type="button" onclick="switchTab('target')" id="nav-target" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 font-medium text-[11px] transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <button type="button" onclick="switchTab('target')" id="nav-target" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 font-medium text-xs transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
         </svg>
         <span>Obiettivo €</span>
       </button>
 
-      <button type="button" onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 font-medium text-[11px] transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <button type="button" onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 font-medium text-xs transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
         </svg>
         <span>Storico & Info</span>
@@ -638,13 +643,13 @@
       const headerBadge = document.getElementById('festivo-badge');
 
       if (isFestivo) {
-        btn.className = 'w-full py-1.5 px-2.5 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300';
-        ind.className = 'w-2 h-2 rounded-full bg-rose-500';
+        btn.className = 'w-full py-2 px-3 rounded-2xl text-xs font-bold border transition flex items-center justify-center gap-2 bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300';
+        ind.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
         headerBadge.classList.remove('hidden');
         selectStandby(mode, 24, false);
       } else {
-        btn.className = 'w-full py-1.5 px-2.5 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200';
-        ind.className = 'w-2 h-2 rounded-full bg-slate-400';
+        btn.className = 'w-full py-2 px-3 rounded-2xl text-xs font-semibold border transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200';
+        ind.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
         headerBadge.classList.add('hidden');
         selectStandby(mode, 12, false);
       }
@@ -659,9 +664,9 @@
       group.querySelectorAll('.standby-btn').forEach(btn => {
         const val = parseInt(btn.getAttribute('data-val'), 10);
         if (val === validHours) {
-          btn.className = 'standby-btn py-1.5 px-2 rounded-xl text-[11px] font-bold border text-center leading-tight transition bg-emerald-600 border-emerald-600 text-white shadow-sm';
+          btn.className = 'standby-btn py-2 px-2.5 rounded-2xl text-xs font-bold border text-center leading-snug transition bg-emerald-600 border-emerald-600 text-white shadow-sm';
         } else {
-          btn.className = 'standby-btn py-1.5 px-2 rounded-xl text-[11px] font-bold border text-center leading-tight transition bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300';
+          btn.className = 'standby-btn py-2 px-2.5 rounded-2xl text-xs font-bold border text-center leading-snug transition bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300';
         }
       });
 
@@ -714,7 +719,7 @@
       if (state.liveMode) return;
       state.calcCalculated = false;
       document.getElementById('calc-net-total').textContent = '--,-- €';
-      document.getElementById('calc-subline').innerHTML = 'Premi <strong>Calcola</strong>';
+      document.getElementById('calc-subline').innerHTML = 'Premi <strong>Calcola</strong> per vedere la stima.';
       document.getElementById('calc-diurno-time').textContent = '--';
       document.getElementById('calc-diurno-net').textContent = '--,-- €';
       document.getElementById('calc-fn-time').textContent = '--';
@@ -1129,10 +1134,10 @@
         const nav = document.getElementById(`nav-${t}`);
         if (t === tabName) {
           sec.classList.remove('hidden');
-          nav.className = 'flex flex-col items-center justify-center gap-0.5 text-emerald-600 dark:text-emerald-400 font-bold text-[11px] transition';
+          nav.className = 'flex flex-col items-center justify-center gap-0.5 text-emerald-600 dark:text-emerald-400 font-bold text-xs transition';
         } else {
           sec.classList.add('hidden');
-          nav.className = 'flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 font-medium text-[11px] transition';
+          nav.className = 'flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 font-medium text-xs transition';
         }
       });
     }
