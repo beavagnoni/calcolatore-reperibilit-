@@ -40,7 +40,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    /* Ottimizzazioni per iOS Safari & PWA */
     body {
       padding-top: env(safe-area-inset-top);
       padding-bottom: calc(env(safe-area-inset-bottom) + 5rem);
@@ -75,15 +74,11 @@
   <!-- Toast / Nuvoletta centrale di notifica -->
   <div id="toast" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 scale-95 w-[86%] max-w-xs">
     <div id="toast-inner" class="bg-slate-900/95 dark:bg-slate-900/95 text-white text-sm font-semibold px-5 py-4 rounded-3xl shadow-2xl border-2 border-emerald-400/50 flex flex-col items-center text-center gap-2.5 backdrop-blur-md">
-      <!-- Illustrazione macchinina carica di soldi che sfreccia (visibile di default / nei salvataggi) -->
       <div id="toast-car-art" class="w-24 h-20 flex items-center justify-center">
         <svg viewBox="0 0 120 96" class="w-full h-full overflow-visible">
-          <!-- Linee di velocità e nuvolette di fumo -->
           <path d="M8 58 H22 M4 66 H18 M10 74 H24" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
           <circle cx="24" cy="74" r="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" />
           <circle cx="17" cy="77" r="4.2" fill="#f1f5f9" stroke="#0f172a" stroke-width="2" />
-
-          <!-- Banconote e monete che volano fuori dal carico -->
           <g transform="rotate(-18 52 20)">
             <rect x="42" y="13" width="22" height="12" rx="2.5" fill="#4ade80" stroke="#0f172a" stroke-width="2.2" />
             <circle cx="53" cy="19" r="3" fill="#bbf7d0" stroke="#0f172a" stroke-width="1.5" />
@@ -94,36 +89,24 @@
           </g>
           <circle cx="64" cy="10" r="6.5" fill="#facc15" stroke="#0f172a" stroke-width="2.2" />
           <text x="64" y="13" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">€</text>
-
-          <!-- Scintille -->
           <path d="M36 22 L38 26 L42 28 L38 30 L36 34 L34 30 L30 28 L34 26 Z" fill="#fef08a" />
           <path d="M96 24 L97.5 27.5 L101 29 L97.5 30.5 L96 34 L94.5 30.5 L91 29 L94.5 27.5 Z" fill="#fef08a" />
-
-          <!-- Portapacchi e pila di soldi sul tetto -->
           <path d="M40 42 V37 H82 V42" fill="none" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
           <rect x="46" y="29" width="14" height="8" rx="1.5" fill="#22c55e" stroke="#0f172a" stroke-width="2" />
           <rect x="62" y="27" width="14" height="10" rx="1.5" fill="#eab308" stroke="#0f172a" stroke-width="2" />
           <ellipse cx="83" cy="34" rx="6" ry="3" fill="#facc15" stroke="#0f172a" stroke-width="2" />
           <ellipse cx="83" cy="31" rx="6" ry="3" fill="#fde047" stroke="#0f172a" stroke-width="2" />
-
-          <!-- Carrozzeria macchinina -->
           <path d="M32 64 L36 45 C37 42 40 41 44 41 H78 L93 51 L104 54 C107 55 108 58 108 62 V66 H32 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round" />
-          <!-- Fascia azzurra laterale -->
           <path d="M35 58 H106 V63 H34 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="1.8" />
-          <!-- Finestrini -->
           <path d="M44 45 H59 V54 H41 Z" fill="#bae6fd" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
           <path d="M63 45 H77 L88 54 H63 Z" fill="#bae6fd" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
-          <!-- Faro anteriore -->
           <circle cx="104" cy="58" r="3" fill="#fde047" stroke="#0f172a" stroke-width="1.8" />
-
-          <!-- Ruote -->
           <circle cx="48" cy="67" r="10.5" fill="#334155" stroke="#0f172a" stroke-width="2.6" />
           <circle cx="48" cy="67" r="4.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" />
           <circle cx="91" cy="67" r="10.5" fill="#334155" stroke="#0f172a" stroke-width="2.6" />
           <circle cx="91" cy="67" r="4.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" />
         </svg>
       </div>
-
       <div id="toast-icon-fallback" class="hidden w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-300 items-center justify-center text-base font-bold">✓</div>
       <span id="toast-msg" class="leading-snug text-white">Turno salvato nello storico!</span>
     </div>
@@ -141,7 +124,6 @@
 
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <!-- Moneta sonante sinistra -->
             <svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0 coin-clink-left" aria-hidden="true">
               <path d="M4 7 C2 10, 2 16, 4 19" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" />
               <circle cx="15" cy="14" r="9.5" fill="#facc15" stroke="#0f172a" stroke-width="2" />
@@ -152,7 +134,6 @@
 
             <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight truncate">Quanto vale il mio tempo?</h1>
 
-            <!-- Moneta sonante destra -->
             <svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0 coin-clink-right" aria-hidden="true">
               <circle cx="13" cy="14" r="9.5" fill="#fbbf24" stroke="#0f172a" stroke-width="2" />
               <circle cx="13" cy="14" r="6.8" fill="none" stroke="#d97706" stroke-width="1.3" />
@@ -187,12 +168,10 @@
           <div>
             <span class="text-xs uppercase tracking-wider font-semibold text-emerald-400">Guadagno netto stimato</span>
             <div class="mt-1 flex items-baseline gap-2">
-              <span id="calc-net-total" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">0,00 €</span>
+              <span id="calc-net-total" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">--,-- €</span>
             </div>
-            <p class="mt-1 text-xs text-slate-300">
-              Lordo totale: <span id="calc-gross-total" class="font-semibold text-white">0,00 €</span>
-              <span class="mx-1.5 text-slate-500">•</span>
-              Durata: <span id="calc-duration-label" class="font-semibold text-emerald-300">0h 00m</span>
+            <p id="calc-subline" class="mt-1 text-xs text-slate-300">
+              Premi <strong class="text-white">Calcola</strong> dopo aver impostato ingresso e uscita.
             </p>
           </div>
 
@@ -202,22 +181,34 @@
           </button>
         </div>
 
+        <!-- Barra avanzamento obiettivo in modalità Live -->
+        <div id="live-progress-box" class="hidden mt-4 pt-3 border-t border-slate-700/60 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-semibold">
+            <span class="text-emerald-300">Avanzamento verso <span id="live-goal-label">60,00 €</span></span>
+            <span id="live-goal-pct" class="text-white">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden border border-slate-700/80">
+            <div id="live-goal-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="live-goal-remaining" class="text-[11px] text-slate-300"></p>
+        </div>
+
         <!-- Dettaglio 3 Fasce Maggiorazione -->
         <div class="mt-5 pt-4 border-t border-slate-700/70 grid grid-cols-3 gap-2 text-center">
           <div class="bg-white/5 rounded-2xl p-2.5">
             <p class="text-[10px] text-slate-400 font-medium leading-tight">Straord. Diurno</p>
-            <p id="calc-diurno-time" class="text-xs font-bold text-white mt-0.5">0h 00m</p>
-            <p id="calc-diurno-net" class="text-xs font-semibold text-emerald-400 mt-0.5">0,00 €</p>
+            <p id="calc-diurno-time" class="text-xs font-bold text-white mt-0.5">--</p>
+            <p id="calc-diurno-net" class="text-xs font-semibold text-emerald-400 mt-0.5">--,-- €</p>
           </div>
           <div class="bg-white/5 rounded-2xl p-2.5">
             <p class="text-[10px] text-slate-400 font-medium leading-tight">Festivo o Notturno</p>
-            <p id="calc-fn-time" class="text-xs font-bold text-white mt-0.5">0h 00m</p>
-            <p id="calc-fn-net" class="text-xs font-semibold text-emerald-400 mt-0.5">0,00 €</p>
+            <p id="calc-fn-time" class="text-xs font-bold text-white mt-0.5">--</p>
+            <p id="calc-fn-net" class="text-xs font-semibold text-emerald-400 mt-0.5">--,-- €</p>
           </div>
           <div class="bg-white/5 rounded-2xl p-2.5">
             <p class="text-[10px] text-slate-400 font-medium leading-tight">Festivo Notturno</p>
-            <p id="calc-fnotte-time" class="text-xs font-bold text-white mt-0.5">0h 00m</p>
-            <p id="calc-fnotte-net" class="text-xs font-semibold text-emerald-400 mt-0.5">0,00 €</p>
+            <p id="calc-fnotte-time" class="text-xs font-bold text-white mt-0.5">--</p>
+            <p id="calc-fnotte-net" class="text-xs font-semibold text-emerald-400 mt-0.5">--,-- €</p>
           </div>
         </div>
       </div>
@@ -241,25 +232,30 @@
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label for="calc-start" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Ora di ingresso</label>
-            <button type="button" onclick="setNow('calc-start')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60">
-              Imposta Adesso
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="resetCalcTimesToNow()" class="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:underline px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">
+                Reset orari
+              </button>
+              <button type="button" onclick="setNowNoCalc('calc-start')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60">
+                Imposta Adesso
+              </button>
+            </div>
           </div>
-          <input type="time" id="calc-start" onchange="calculateEarnings()" oninput="calculateEarnings()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="time" id="calc-start" oninput="clearCalcPreviewOnEdit()" onchange="clearCalcPreviewOnEdit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <!-- Ora Fine -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label for="calc-end" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Ora di uscita <span id="calc-nextday-tag" class="hidden text-amber-600 dark:text-amber-400 font-bold">(+1 giorno)</span></label>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="setNow('calc-end')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60">Adesso</button>
-              <button type="button" onclick="addMinutesToEnd(15)" class="text-xs font-semibold text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">+15m</button>
-              <button type="button" onclick="addMinutesToEnd(30)" class="text-xs font-semibold text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">+30m</button>
-              <button type="button" onclick="addMinutesToEnd(60)" class="text-xs font-semibold text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">+1h</button>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="setNowNoCalc('calc-end')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60">Imposta Adesso</button>
+              <button type="button" onclick="addMinutesToEndNoCalc(15)" class="text-xs font-semibold text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">+15m</button>
+              <button type="button" onclick="addMinutesToEndNoCalc(30)" class="text-xs font-semibold text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">+30m</button>
+              <button type="button" onclick="addMinutesToEndNoCalc(60)" class="text-xs font-semibold text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">+1h</button>
             </div>
           </div>
-          <input type="time" id="calc-end" onchange="disableLiveAndCalc()" oninput="disableLiveAndCalc()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="time" id="calc-end" oninput="disableLiveAndClearPreview()" onchange="disableLiveAndClearPreview()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <!-- Selettore Pronta Disponibilità (Solo 12h o 24h) -->
@@ -275,8 +271,22 @@
           </div>
         </div>
 
+        <!-- Nota rapida turno -->
+        <div>
+          <label for="calc-note" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Nota rapida turno (opzionale)</label>
+          <input type="text" id="calc-note" maxlength="60" placeholder="Es. Chiamata notturna, San Ciriaco..." class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <!-- Pulsante Calcola esplicito -->
+        <button type="button" onclick="triggerCalculateEarnings()" class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-emerald-600 hover:bg-slate-800 dark:hover:bg-emerald-500 active:scale-[0.99] text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span>Calcola guadagno netto</span>
+        </button>
+
         <!-- Pulsante Salva Turno -->
-        <button type="button" onclick="saveCurrentShift()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+        <button type="button" onclick="saveCurrentShift()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
@@ -300,22 +310,22 @@
           <span id="target-nextday-badge" class="hidden px-2 py-0.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">Domani (+1g)</span>
         </div>
         <p id="target-summary-text" class="mt-1.5 text-xs text-emerald-100/90">
-          Inserisci l'ora di ingresso e il guadagno netto desiderato.
+          Imposta ingresso, obiettivo di guadagno netto e premi <strong>Calcola orario di uscita</strong>.
         </p>
 
         <!-- Dettaglio ore necessarie -->
         <div class="mt-5 pt-4 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
           <div class="bg-white/5 rounded-2xl p-2.5">
             <p class="text-[11px] text-emerald-200/70">Durata Totale</p>
-            <p id="target-total-dur" class="text-xs font-bold text-white mt-0.5">0h 00m</p>
+            <p id="target-total-dur" class="text-xs font-bold text-white mt-0.5">--</p>
           </div>
           <div class="bg-white/5 rounded-2xl p-2.5">
             <p class="text-[11px] text-emerald-200/70">Diurno / Magg. FN</p>
-            <p id="target-split-dur" class="text-xs font-bold text-white mt-0.5">0h / 0h</p>
+            <p id="target-split-dur" class="text-xs font-bold text-white mt-0.5">-- / --</p>
           </div>
           <div class="bg-white/5 rounded-2xl p-2.5">
             <p class="text-[11px] text-emerald-200/70">Guadagno Netto</p>
-            <p id="target-actual-net" class="text-xs font-bold text-emerald-300 mt-0.5">0,00 €</p>
+            <p id="target-actual-net" class="text-xs font-bold text-emerald-300 mt-0.5">--,-- €</p>
           </div>
         </div>
       </div>
@@ -339,18 +349,18 @@
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label for="target-start" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Ora di ingresso</label>
-            <button type="button" onclick="setNow('target-start')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60">
+            <button type="button" onclick="setNowNoCalc('target-start')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60">
               Imposta Adesso
             </button>
           </div>
-          <input type="time" id="target-start" onchange="calculateTargetExit()" oninput="calculateTargetExit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="time" id="target-start" oninput="clearTargetPreviewOnEdit()" onchange="clearTargetPreviewOnEdit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <!-- Guadagno Netto Desiderato -->
         <div>
           <label for="target-amount" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Obiettivo guadagno netto (€)</label>
           <div class="relative">
-            <input type="number" step="1" min="1" max="1000" id="target-amount" value="60" onchange="calculateTargetExit()" oninput="calculateTargetExit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl pl-4 pr-10 py-3 text-lg font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input type="number" step="1" min="1" max="1000" id="target-amount" value="60" oninput="clearTargetPreviewOnEdit()" onchange="clearTargetPreviewOnEdit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl pl-4 pr-10 py-3 text-lg font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">€</span>
           </div>
           <!-- Preset rapidi -->
@@ -375,6 +385,14 @@
             </button>
           </div>
         </div>
+
+        <!-- Pulsante Calcola Obiettivo esplicito -->
+        <button type="button" onclick="calculateTargetExit()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>Calcola orario di uscita</span>
+        </button>
       </div>
     </section>
 
@@ -383,20 +401,34 @@
     <!-- ===================================================================== -->
     <section id="tab-history" class="hidden space-y-4">
 
-      <!-- Riepilogo Storico -->
-      <div class="rounded-3xl bg-slate-900 text-white p-5 shadow-lg border border-slate-800">
-        <div class="flex items-center justify-between">
+      <!-- Riepilogo Storico + Filtro Mese -->
+      <div class="rounded-3xl bg-slate-900 text-white p-5 shadow-lg border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between gap-2">
           <div>
             <span class="text-xs uppercase tracking-wider font-semibold text-emerald-400">Guadagno Netto Turni Salvati</span>
             <p id="hist-total-net" class="text-3xl font-extrabold mt-1">0,00 € <span class="text-xs font-normal text-slate-400">netti</span></p>
           </div>
+          <select id="hist-month-filter" onchange="renderHistory()" class="bg-slate-800 text-emerald-300 text-xs font-bold px-3 py-2 rounded-xl border border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Tutti i mesi</option>
+          </select>
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <span>Lordo periodo: <strong id="hist-total-gross" class="text-white">0,00 €</strong></span>
+          <span>Ore extra: <strong id="hist-total-hours" class="text-white">0h 00m</strong></span>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-2">
           <button type="button" onclick="exportHistoryCSV()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300 border border-slate-700 transition">
             Esporta CSV
           </button>
-        </div>
-        <div class="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-          <span>Lordo accumulato: <strong id="hist-total-gross" class="text-white">0,00 €</strong></span>
-          <span>Ore extra: <strong id="hist-total-hours" class="text-white">0h 00m</strong></span>
+          <button type="button" onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300 border border-slate-700 transition">
+            Esporta backup JSON
+          </button>
+          <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-slate-700 transition cursor-pointer">
+            <span>Importa backup</span>
+            <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
         </div>
       </div>
 
@@ -496,47 +528,35 @@
   </nav>
 
   <script>
-    // =========================================================================
-    // CONFIGURAZIONE BASE, MAGGIORAZIONI E INDENNITÀ
-    // =========================================================================
     const DEFAULT_SETTINGS = {
-      baseRate: 14.42,          // Importo base straordinario (€/h lordo)
-      maggDiurno: 2.16,         // Maggiorazione straordinario diurno (€/h)
-      maggFestivoOrNotte: 4.32, // Maggiorazione straordinario festivo o notturno (€/h)
-      maggFestivoNotte: 7.20,   // Maggiorazione straordinario festivo notturno (€/h)
-      indennita12Net: 12.27,    // Indennità 1 turno / 12 ore (€ netti)
-      indennita24Net: 24.54,    // Indennità 2 turni / 24 ore festivo (€ netti)
-      netFactor: 0.5680,        // 56.80% netto in tasca
-      nightStartHour: 22,       // Inizio fascia notturna (22:00)
-      nightEndHour: 6           // Fine fascia notturna (06:00)
+      baseRate: 14.42,
+      maggDiurno: 2.16,
+      maggFestivoOrNotte: 4.32,
+      maggFestivoNotte: 7.20,
+      indennita12Net: 12.27,
+      indennita24Net: 24.54,
+      netFactor: 0.5680,
+      nightStartHour: 22,
+      nightEndHour: 6
     };
 
     let settings = { ...DEFAULT_SETTINGS };
     let state = {
-      calcStandby: 12,          // 12 o 24 (mai 0)
-      targetStandby: 12,        // 12 o 24 (mai 0)
+      calcStandby: 12,
+      targetStandby: 12,
       calcFestivo: false,
       targetFestivo: false,
+      calcCalculated: false,
+      targetCalculated: false,
       liveMode: false,
       liveInterval: null
     };
 
-    // Festività fisse italiane + Patrono di Ancona (San Ciriaco, 4 maggio)
     const FIXED_HOLIDAYS = [
-      '01-01', // Capodanno
-      '01-06', // Epifania
-      '04-25', // Liberazione
-      '05-01', // Festa dei Lavoratori
-      '05-04', // San Ciriaco (Patrono di Ancona)
-      '06-02', // Festa della Repubblica
-      '08-15', // Ferragosto
-      '11-01', // Tutti i Santi
-      '12-08', // Immacolata Concezione
-      '12-25', // Natale
-      '12-26'  // Santo Stefano
+      '01-01', '01-06', '04-25', '05-01', '05-04',
+      '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'
     ];
 
-    // Calcolo data di Pasquetta (giorno successivo alla Pasqua gregoriana)
     function getEasterMondayISO(year) {
       const a = year % 19;
       const b = Math.floor(year / 100);
@@ -552,16 +572,10 @@
       const m = Math.floor((a + 11 * h + 22 * l) / 451);
       const month = Math.floor((h + l - 7 * m + 114) / 31);
       const day = ((h + l - 7 * m + 114) % 31) + 1;
-
       const easterMonday = new Date(year, month - 1, day + 1);
-      const emMonth = String(easterMonday.getMonth() + 1).padStart(2, '0');
-      const emDay = String(easterMonday.getDate()).padStart(2, '0');
-      return `${year}-${emMonth}-${emDay}`;
+      return `${year}-${String(easterMonday.getMonth() + 1).padStart(2, '0')}-${String(easterMonday.getDate()).padStart(2, '0')}`;
     }
 
-    // =========================================================================
-    // INIZIALIZZAZIONE
-    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadSettings();
       updateHeaderClock();
@@ -578,18 +592,15 @@
 
       handleDateChange('calc');
       handleDateChange('target');
+      clearCalcPreviewOnEdit();
+      clearTargetPreviewOnEdit();
       renderHistory();
     });
 
-    // =========================================================================
-    // IMPOSTAZIONI & LOCALSTORAGE
-    // =========================================================================
     function loadSettings() {
       try {
-        const saved = localStorage.getItem('turni_extra_settings_v3');
-        if (saved) {
-          settings = { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
-        }
+        const saved = localStorage.getItem('turni_extra_settings_v4');
+        if (saved) settings = { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
       } catch (e) {
         console.error('Errore caricamento impostazioni:', e);
       }
@@ -619,8 +630,6 @@
         return isNaN(v) ? fallback : v;
       };
 
-      const netPct = parseNum('cfg-net-pct', DEFAULT_SETTINGS.netFactor * 100);
-
       settings = {
         baseRate: parseNum('cfg-base-rate', DEFAULT_SETTINGS.baseRate),
         maggDiurno: parseNum('cfg-magg-diurno', DEFAULT_SETTINGS.maggDiurno),
@@ -628,25 +637,25 @@
         maggFestivoNotte: parseNum('cfg-magg-fnotte', DEFAULT_SETTINGS.maggFestivoNotte),
         indennita12Net: parseNum('cfg-ind-12', DEFAULT_SETTINGS.indennita12Net),
         indennita24Net: parseNum('cfg-ind-24', DEFAULT_SETTINGS.indennita24Net),
-        netFactor: netPct / 100,
+        netFactor: parseNum('cfg-net-pct', DEFAULT_SETTINGS.netFactor * 100) / 100,
         nightStartHour: parseIntVal('cfg-night-start', DEFAULT_SETTINGS.nightStartHour),
         nightEndHour: parseIntVal('cfg-night-end', DEFAULT_SETTINGS.nightEndHour)
       };
 
-      localStorage.setItem('turni_extra_settings_v3', JSON.stringify(settings));
+      localStorage.setItem('turni_extra_settings_v4', JSON.stringify(settings));
       updateStandbyButtonLabels();
-      calculateEarnings();
-      calculateTargetExit();
+      if (state.calcCalculated) computeAndRenderEarnings();
+      if (state.targetCalculated) computeAndRenderTargetExit();
       showToast('Parametri salvati', '✓', false);
     }
 
     function resetSettings() {
       settings = { ...DEFAULT_SETTINGS };
-      localStorage.setItem('turni_extra_settings_v3', JSON.stringify(settings));
+      localStorage.setItem('turni_extra_settings_v4', JSON.stringify(settings));
       populateSettingsInputs();
       updateStandbyButtonLabels();
-      calculateEarnings();
-      calculateTargetExit();
+      if (state.calcCalculated) computeAndRenderEarnings();
+      if (state.targetCalculated) computeAndRenderTargetExit();
       showToast('Valori predefiniti ripristinati', '✓', false);
     }
 
@@ -661,37 +670,32 @@
       document.getElementById('label-target-sb-24').textContent = formatEuro(settings.indennita24Net);
     }
 
-    // =========================================================================
-    // LOGICA DATA, FESTIVI ITALIANI + SAN CIRIACO (4 MAGGIO) & INDENNITÀ AUTO
-    // =========================================================================
     function isDateFestivo(dateStr) {
       if (!dateStr) return false;
       const [y, m, d] = dateStr.split('-').map(Number);
       const dateObj = new Date(y, m - 1, d);
       const isSunday = dateObj.getDay() === 0;
       const mmdd = `${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-      const isFixedHoliday = FIXED_HOLIDAYS.includes(mmdd);
-      const isEasterMonday = dateStr === getEasterMondayISO(y);
-      return isSunday || isFixedHoliday || isEasterMonday;
+      return isSunday || FIXED_HOLIDAYS.includes(mmdd) || dateStr === getEasterMondayISO(y);
     }
 
     function handleDateChange(mode) {
-      const dateInput = document.getElementById(`${mode}-date`).value;
-      const festivo = isDateFestivo(dateInput);
-      applyFestivoAndStandbyForDate(mode, festivo);
+      const dateStr = document.getElementById(`${mode}-date`).value;
+      applyFestivoAndStandbyForDate(mode, isDateFestivo(dateStr));
+      if (mode === 'calc') clearCalcPreviewOnEdit();
+      else clearTargetPreviewOnEdit();
     }
 
     function toggleManualFestivo(mode) {
       const current = mode === 'calc' ? state.calcFestivo : state.targetFestivo;
       applyFestivoAndStandbyForDate(mode, !current);
+      if (mode === 'calc') clearCalcPreviewOnEdit();
+      else clearTargetPreviewOnEdit();
     }
 
     function applyFestivoAndStandbyForDate(mode, isFestivo) {
-      if (mode === 'calc') {
-        state.calcFestivo = isFestivo;
-      } else {
-        state.targetFestivo = isFestivo;
-      }
+      if (mode === 'calc') state.calcFestivo = isFestivo;
+      else state.targetFestivo = isFestivo;
 
       const btn = document.getElementById(`${mode}-festivo-btn`);
       const ind = document.getElementById(`${mode}-festivo-indicator`);
@@ -701,26 +705,22 @@
         btn.className = 'w-full py-2.5 px-3 rounded-2xl text-sm font-bold border transition flex items-center justify-center gap-2 bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300';
         ind.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
         headerBadge.classList.remove('hidden');
-        selectStandby(mode, 24);
+        selectStandby(mode, 24, false);
       } else {
         btn.className = 'w-full py-2.5 px-3 rounded-2xl text-sm font-semibold border transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200';
         ind.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
         headerBadge.classList.add('hidden');
-        selectStandby(mode, 12);
+        selectStandby(mode, 12, false);
       }
     }
 
-    function selectStandby(mode, hours) {
+    function selectStandby(mode, hours, shouldRecalc = false) {
       const validHours = hours === 24 ? 24 : 12;
-      if (mode === 'calc') {
-        state.calcStandby = validHours;
-      } else {
-        state.targetStandby = validHours;
-      }
+      if (mode === 'calc') state.calcStandby = validHours;
+      else state.targetStandby = validHours;
 
       const group = document.getElementById(`${mode}-standby-group`);
-      const buttons = group.querySelectorAll('.standby-btn');
-      buttons.forEach(btn => {
+      group.querySelectorAll('.standby-btn').forEach(btn => {
         const val = parseInt(btn.getAttribute('data-val'), 10);
         if (val === validHours) {
           btn.className = 'standby-btn py-2.5 px-3 rounded-2xl text-xs font-bold border text-center transition bg-emerald-600 border-emerald-600 text-white shadow-md shadow-emerald-600/20';
@@ -729,41 +729,28 @@
         }
       });
 
-      if (mode === 'calc') calculateEarnings();
-      else calculateTargetExit();
+      if (mode === 'calc') {
+        if (shouldRecalc && state.calcCalculated) computeAndRenderEarnings();
+        else clearCalcPreviewOnEdit();
+      } else {
+        if (shouldRecalc && state.targetCalculated) computeAndRenderTargetExit();
+        else clearTargetPreviewOnEdit();
+      }
     }
 
-    // =========================================================================
-    // MOTORE DI CALCOLO CON 3 FASCE E BASE + MAGGIORAZIONE
-    // =========================================================================
     function isNightMinute(minuteOfDay) {
       const startMin = settings.nightStartHour * 60;
       const endMin = settings.nightEndHour * 60;
-      if (startMin > endMin) {
-        return minuteOfDay >= startMin || minuteOfDay < endMin;
-      } else {
-        return minuteOfDay >= startMin && minuteOfDay < endMin;
-      }
+      return startMin > endMin
+        ? (minuteOfDay >= startMin || minuteOfDay < endMin)
+        : (minuteOfDay >= startMin && minuteOfDay < endMin);
     }
 
     function getMinuteBracket(minuteOfDay, isFestivo) {
       const isNight = isNightMinute(minuteOfDay);
-      if (isFestivo && isNight) {
-        return {
-          key: 'fnotte',
-          grossRate: settings.baseRate + settings.maggFestivoNotte
-        };
-      }
-      if (isFestivo || isNight) {
-        return {
-          key: 'fn',
-          grossRate: settings.baseRate + settings.maggFestivoOrNotte
-        };
-      }
-      return {
-        key: 'diurno',
-        grossRate: settings.baseRate + settings.maggDiurno
-      };
+      if (isFestivo && isNight) return { key: 'fnotte', grossRate: settings.baseRate + settings.maggFestivoNotte };
+      if (isFestivo || isNight) return { key: 'fn', grossRate: settings.baseRate + settings.maggFestivoOrNotte };
+      return { key: 'diurno', grossRate: settings.baseRate + settings.maggDiurno };
     }
 
     function timeStrToMinutes(hhmm) {
@@ -774,9 +761,7 @@
 
     function minutesToHHMM(totalMins) {
       const m = ((totalMins % 1440) + 1440) % 1440;
-      const hh = Math.floor(m / 60);
-      const mm = m % 60;
-      return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
     }
 
     function formatDuration(totalMins) {
@@ -789,65 +774,106 @@
       return val.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
     }
 
-    // =========================================================================
-    // TAB 1: CALCOLO GUADAGNO DA INGRESSO A USCITA
-    // =========================================================================
-    function calculateEarnings() {
+    function clearCalcPreviewOnEdit() {
+      if (state.liveMode) return;
+      state.calcCalculated = false;
+      document.getElementById('calc-net-total').textContent = '--,-- €';
+      document.getElementById('calc-subline').innerHTML = 'Premi <strong>Calcola guadagno netto</strong> per vedere la stima.';
+      document.getElementById('calc-diurno-time').textContent = '--';
+      document.getElementById('calc-diurno-net').textContent = '--,-- €';
+      document.getElementById('calc-fn-time').textContent = '--';
+      document.getElementById('calc-fn-net').textContent = '--,-- €';
+      document.getElementById('calc-fnotte-time').textContent = '--';
+      document.getElementById('calc-fnotte-net').textContent = '--,-- €';
+      updateNextDayTag();
+    }
+
+    function disableLiveAndClearPreview() {
+      if (state.liveMode) disableLiveMode();
+      clearCalcPreviewOnEdit();
+    }
+
+    function updateNextDayTag() {
       const startStr = document.getElementById('calc-start').value;
       const endStr = document.getElementById('calc-end').value;
-      if (!startStr || !endStr) return;
+      const tag = document.getElementById('calc-nextday-tag');
+      if (startStr && endStr && timeStrToMinutes(endStr) < timeStrToMinutes(startStr)) {
+        tag.classList.remove('hidden');
+      } else {
+        tag.classList.add('hidden');
+      }
+    }
+
+    function setNowNoCalc(inputId) {
+      document.getElementById(inputId).value = getCurrentTimeHHMM();
+      if (inputId.startsWith('calc')) {
+        if (inputId === 'calc-end' && state.liveMode) disableLiveMode();
+        clearCalcPreviewOnEdit();
+      } else {
+        clearTargetPreviewOnEdit();
+      }
+    }
+
+    function resetCalcTimesToNow() {
+      if (state.liveMode) disableLiveMode();
+      const now = getCurrentTimeHHMM();
+      document.getElementById('calc-start').value = now;
+      document.getElementById('calc-end').value = now;
+      clearCalcPreviewOnEdit();
+      showToast('Orari reimpostati su adesso', '✓', false);
+    }
+
+    function addMinutesToEndNoCalc(minsToAdd) {
+      if (state.liveMode) disableLiveMode();
+      const endInput = document.getElementById('calc-end');
+      const cur = timeStrToMinutes(endInput.value || getCurrentTimeHHMM());
+      endInput.value = minutesToHHMM(cur + minsToAdd);
+      clearCalcPreviewOnEdit();
+    }
+
+    function triggerCalculateEarnings() {
+      state.calcCalculated = true;
+      computeAndRenderEarnings();
+    }
+
+    function computeAndRenderEarnings() {
+      const startStr = document.getElementById('calc-start').value;
+      const endStr = document.getElementById('calc-end').value;
+      if (!startStr || !endStr) return null;
 
       const startMin = timeStrToMinutes(startStr);
       let endMin = timeStrToMinutes(endStr);
       let crossesMidnight = false;
-
       if (endMin < startMin) {
         endMin += 1440;
         crossesMidnight = true;
       }
 
-      const nextDayTag = document.getElementById('calc-nextday-tag');
-      if (crossesMidnight) nextDayTag.classList.remove('hidden');
-      else nextDayTag.classList.add('hidden');
+      const tag = document.getElementById('calc-nextday-tag');
+      if (crossesMidnight) tag.classList.remove('hidden');
+      else tag.classList.add('hidden');
 
-      let diurnoMins = 0;
-      let fnMins = 0;
-      let fnotteMins = 0;
-
-      let diurnoGross = 0;
-      let fnGross = 0;
-      let fnotteGross = 0;
+      let diurnoMins = 0, fnMins = 0, fnotteMins = 0;
+      let diurnoGross = 0, fnGross = 0, fnotteGross = 0;
 
       for (let m = startMin; m < endMin; m++) {
-        const mod = m % 1440;
-        const bracket = getMinuteBracket(mod, state.calcFestivo);
+        const bracket = getMinuteBracket(m % 1440, state.calcFestivo);
         const perMinGross = bracket.grossRate / 60;
-
-        if (bracket.key === 'diurno') {
-          diurnoMins++;
-          diurnoGross += perMinGross;
-        } else if (bracket.key === 'fn') {
-          fnMins++;
-          fnGross += perMinGross;
-        } else {
-          fnotteMins++;
-          fnotteGross += perMinGross;
-        }
+        if (bracket.key === 'diurno') { diurnoMins++; diurnoGross += perMinGross; }
+        else if (bracket.key === 'fn') { fnMins++; fnGross += perMinGross; }
+        else { fnotteMins++; fnotteGross += perMinGross; }
       }
 
       const totalMinutes = diurnoMins + fnMins + fnotteMins;
       const standbyNet = getStandbyNet(state.calcStandby);
       const standbyGross = settings.netFactor > 0 ? standbyNet / settings.netFactor : standbyNet;
 
-      const extraGross = diurnoGross + fnGross + fnotteGross;
-      const extraNet = extraGross * settings.netFactor;
-
-      const totalGross = extraGross + standbyGross;
-      const totalNet = extraNet + standbyNet;
+      const totalGross = diurnoGross + fnGross + fnotteGross + standbyGross;
+      const totalNet = (diurnoGross + fnGross + fnotteGross) * settings.netFactor + standbyNet;
 
       document.getElementById('calc-net-total').textContent = formatEuro(totalNet);
-      document.getElementById('calc-gross-total').textContent = formatEuro(totalGross);
-      document.getElementById('calc-duration-label').textContent = formatDuration(totalMinutes);
+      document.getElementById('calc-subline').innerHTML =
+        `Lordo totale: <strong class="text-white">${formatEuro(totalGross)}</strong> • Durata: <strong class="text-emerald-300">${formatDuration(totalMinutes)}</strong>`;
 
       document.getElementById('calc-diurno-time').textContent = formatDuration(diurnoMins);
       document.getElementById('calc-diurno-net').textContent = formatEuro(diurnoGross * settings.netFactor);
@@ -857,6 +883,8 @@
 
       document.getElementById('calc-fnotte-time').textContent = formatDuration(fnotteMins);
       document.getElementById('calc-fnotte-net').textContent = formatEuro(fnotteGross * settings.netFactor);
+
+      updateLiveGoalProgress(totalNet);
 
       return {
         date: document.getElementById('calc-date').value,
@@ -868,23 +896,29 @@
         fnMins,
         fnotteMins,
         standbyHours: state.calcStandby,
+        note: document.getElementById('calc-note').value.trim(),
         totalGross,
         totalNet
       };
     }
 
-    function setNow(inputId) {
-      document.getElementById(inputId).value = getCurrentTimeHHMM();
-      if (inputId.startsWith('calc')) calculateEarnings();
-      else calculateTargetExit();
-    }
+    function updateLiveGoalProgress(currentNet) {
+      const box = document.getElementById('live-progress-box');
+      if (!state.liveMode) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      const goal = Math.max(1, parseFloat(document.getElementById('target-amount').value) || 60);
+      const pct = Math.min(100, Math.max(0, (currentNet / goal) * 100));
+      const diff = Math.max(0, goal - currentNet);
 
-    function addMinutesToEnd(minsToAdd) {
-      disableLiveMode();
-      const endInput = document.getElementById('calc-end');
-      const cur = timeStrToMinutes(endInput.value || getCurrentTimeHHMM());
-      endInput.value = minutesToHHMM(cur + minsToAdd);
-      calculateEarnings();
+      document.getElementById('live-goal-label').textContent = formatEuro(goal);
+      document.getElementById('live-goal-pct').textContent = `${Math.round(pct)}%`;
+      document.getElementById('live-goal-bar').style.width = `${pct}%`;
+      document.getElementById('live-goal-remaining').textContent = diff > 0
+        ? `Mancano ${formatEuro(diff)} netti per raggiungere l'obiettivo.`
+        : `Obiettivo netto raggiunto (${formatEuro(currentNet)})!`;
     }
 
     function toggleLiveMode() {
@@ -892,14 +926,17 @@
         disableLiveMode();
       } else {
         state.liveMode = true;
+        state.calcCalculated = true;
         document.getElementById('live-dot').className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
         document.getElementById('live-text').textContent = 'Live attivo';
         document.getElementById('btn-live-toggle').classList.add('border-emerald-500/60', 'text-emerald-300');
-        setNow('calc-end');
+        document.getElementById('calc-end').value = getCurrentTimeHHMM();
+        computeAndRenderEarnings();
         state.liveInterval = setInterval(() => {
-          setNow('calc-end');
+          document.getElementById('calc-end').value = getCurrentTimeHHMM();
+          computeAndRenderEarnings();
         }, 15000);
-        showToast('Aggiornamento ora attuale attivo', '✓', false);
+        showToast('Monitoraggio live attivo', '✓', false);
       }
     }
 
@@ -909,22 +946,31 @@
       document.getElementById('live-dot').className = 'w-2 h-2 rounded-full bg-slate-400';
       document.getElementById('live-text').textContent = 'In corso';
       document.getElementById('btn-live-toggle').classList.remove('border-emerald-500/60', 'text-emerald-300');
+      document.getElementById('live-progress-box').classList.add('hidden');
     }
 
-    function disableLiveAndCalc() {
-      if (state.liveMode) disableLiveMode();
-      calculateEarnings();
+    function clearTargetPreviewOnEdit() {
+      state.targetCalculated = false;
+      document.getElementById('target-exit-time').textContent = '--:--';
+      document.getElementById('target-nextday-badge').classList.add('hidden');
+      document.getElementById('target-total-dur').textContent = '--';
+      document.getElementById('target-split-dur').textContent = '-- / --';
+      document.getElementById('target-actual-net').textContent = '--,-- €';
+      document.getElementById('target-summary-text').innerHTML =
+        'Imposta ingresso, obiettivo di guadagno netto e premi <strong>Calcola orario di uscita</strong>.';
     }
 
-    // =========================================================================
-    // TAB 2: CALCOLO ORA DI USCITA PER GUADAGNO NETTO
-    // =========================================================================
     function setTargetPreset(amount) {
       document.getElementById('target-amount').value = amount;
-      calculateTargetExit();
+      clearTargetPreviewOnEdit();
     }
 
     function calculateTargetExit() {
+      state.targetCalculated = true;
+      computeAndRenderTargetExit();
+    }
+
+    function computeAndRenderTargetExit() {
       const startStr = document.getElementById('target-start').value;
       const targetNet = parseFloat(document.getElementById('target-amount').value);
       if (!startStr || isNaN(targetNet) || targetNet <= 0) return;
@@ -938,13 +984,10 @@
       let extraMins = 0;
 
       while (currentNet < targetNet && elapsedMinutes < 1440) {
-        const mod = (startMin + elapsedMinutes) % 1440;
-        const bracket = getMinuteBracket(mod, state.targetFestivo);
+        const bracket = getMinuteBracket((startMin + elapsedMinutes) % 1440, state.targetFestivo);
         const minuteNet = (bracket.grossRate / 60) * settings.netFactor;
-
         if (bracket.key === 'diurno') diurnoMins++;
         else extraMins++;
-
         currentNet += minuteNet;
         elapsedMinutes++;
       }
@@ -962,59 +1005,75 @@
       document.getElementById('target-split-dur').textContent = `${formatDuration(diurnoMins)} / ${formatDuration(extraMins)}`;
       document.getElementById('target-actual-net').textContent = formatEuro(currentNet);
 
-      if (elapsedMinutes === 0) {
-        document.getElementById('target-summary-text').textContent = `Obiettivo già coperto dall'indennità di reperibilità (${formatEuro(standbyNet)} netti).`;
-      } else {
-        document.getElementById('target-summary-text').textContent = `Entrando alle ${startStr}, raggiungi ${formatEuro(targetNet)} netti uscendo alle ${exitHHMM}${isNextDay ? ' del giorno dopo' : ''}.`;
-      }
+      document.getElementById('target-summary-text').textContent = elapsedMinutes === 0
+        ? `Obiettivo già coperto dall'indennità di reperibilità (${formatEuro(standbyNet)} netti).`
+        : `Entrando alle ${startStr}, raggiungi ${formatEuro(targetNet)} netti uscendo alle ${exitHHMM}${isNextDay ? ' del giorno dopo' : ''}.`;
     }
 
-    // =========================================================================
-    // TAB 3: STORICO TURNI IN LOCALSTORAGE
-    // =========================================================================
     function getSavedShifts() {
       try {
-        return JSON.parse(localStorage.getItem('turni_extra_history_v3') || '[]');
+        return JSON.parse(localStorage.getItem('turni_extra_history_v4') || '[]');
       } catch (e) {
         return [];
       }
     }
 
     function saveCurrentShift() {
-      const data = calculateEarnings();
+      const data = computeAndRenderEarnings();
       if (!data) return;
+      state.calcCalculated = true;
 
       const shifts = getSavedShifts();
-      shifts.unshift({
-        id: Date.now(),
-        ...data
-      });
-      localStorage.setItem('turni_extra_history_v3', JSON.stringify(shifts));
+      shifts.unshift({ id: Date.now(), ...data });
+      localStorage.setItem('turni_extra_history_v4', JSON.stringify(shifts));
+      document.getElementById('calc-note').value = '';
       renderHistory();
       showToast('Turno salvato nello storico!', '✓', true);
     }
 
     function deleteShift(id) {
       const shifts = getSavedShifts().filter(s => s.id !== id);
-      localStorage.setItem('turni_extra_history_v3', JSON.stringify(shifts));
+      localStorage.setItem('turni_extra_history_v4', JSON.stringify(shifts));
       renderHistory();
       showToast('Turno rimosso', '✓', false);
     }
 
     function clearAllHistory() {
-      localStorage.removeItem('turni_extra_history_v3');
+      localStorage.removeItem('turni_extra_history_v4');
       renderHistory();
       showToast('Storico svuotato', '✓', false);
     }
 
+    function populateMonthFilter(shifts) {
+      const select = document.getElementById('hist-month-filter');
+      const prevVal = select.value;
+      const months = Array.from(new Set(
+        shifts.map(s => (s.date || '').slice(0, 7)).filter(Boolean)
+      )).sort().reverse();
+
+      const monthNames = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
+      select.innerHTML = `<option value="all">Tutti i mesi</option>` + months.map(ym => {
+        const [y, m] = ym.split('-');
+        const label = `${monthNames[Number(m) - 1] || m} ${y}`;
+        return `<option value="${ym}">${label}</option>`;
+      }).join('');
+
+      if (months.includes(prevVal)) select.value = prevVal;
+      else select.value = 'all';
+    }
+
     function renderHistory() {
-      const shifts = getSavedShifts();
+      const allShifts = getSavedShifts();
+      populateMonthFilter(allShifts);
+
+      const selectedMonth = document.getElementById('hist-month-filter').value;
+      const shifts = selectedMonth === 'all'
+        ? allShifts
+        : allShifts.filter(s => (s.date || '').startsWith(selectedMonth));
+
       const container = document.getElementById('history-list');
 
-      let sumNet = 0;
-      let sumGross = 0;
-      let sumMins = 0;
-
+      let sumNet = 0, sumGross = 0, sumMins = 0;
       shifts.forEach(s => {
         sumNet += s.totalNet;
         sumGross += s.totalGross;
@@ -1026,26 +1085,28 @@
       document.getElementById('hist-total-hours').textContent = formatDuration(sumMins);
 
       if (shifts.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Nessun turno salvato finora. Usa il pulsante "Salva turno nello Storico" nella scheda Guadagno.</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Nessun turno salvato per il periodo selezionato.</p>`;
         return;
       }
 
       container.innerHTML = shifts.map(s => {
         const dateFormatted = s.date ? s.date.split('-').reverse().join('/') : '--/--/----';
         const sbBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Ind. ${s.standbyHours}h</span>`;
+        const noteText = s.note ? `<span class="block text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">${escapeHTML(s.note)}</span>` : '';
         return `
           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2">
             <div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs font-bold text-slate-800 dark:text-slate-100">${dateFormatted}</span>
                 <span class="text-xs text-slate-500 font-medium">${s.startStr} → ${s.endStr}</span>
                 ${sbBadge}
               </div>
+              ${noteText}
               <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                 Straord.: ${formatDuration(s.totalMinutes)} • Lordo: ${formatEuro(s.totalGross)}
               </p>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 shrink-0">
               <span class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">${formatEuro(s.totalNet)}</span>
               <button type="button" onclick="deleteShift(${s.id})" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition" title="Elimina">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1058,16 +1119,25 @@
       }).join('');
     }
 
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function exportHistoryCSV() {
       const shifts = getSavedShifts();
       if (shifts.length === 0) {
         showToast('Nessun dato da esportare', '⚠️', false);
         return;
       }
-      const header = 'Data;Ingresso;Uscita;Minuti_Straordinario;Minuti_Diurni;Minuti_Festivo_o_Notturno;Minuti_Festivo_Notturno;Indennita_Ore;Lordo_EUR;Netto_EUR\n';
-      const rows = shifts.map(s =>
-        `${s.date};${s.startStr};${s.endStr};${s.totalMinutes};${s.diurnoMins || 0};${s.fnMins || 0};${s.fnotteMins || 0};${s.standbyHours};${s.totalGross.toFixed(2).replace('.', ',')};${s.totalNet.toFixed(2).replace('.', ',')}`
-      ).join('\n');
+      const header = 'Data;Ingresso;Uscita;Minuti_Straordinario;Minuti_Diurni;Minuti_Festivo_o_Notturno;Minuti_Festivo_Notturno;Indennita_Ore;Lordo_EUR;Netto_EUR;Nota\n';
+      const rows = shifts.map(s => {
+        const cleanNote = (s.note || '').replace(/;/g, ',');
+        return `${s.date};${s.startStr};${s.endStr};${s.totalMinutes};${s.diurnoMins || 0};${s.fnMins || 0};${s.fnotteMins || 0};${s.standbyHours};${s.totalGross.toFixed(2).replace('.', ',')};${s.totalNet.toFixed(2).replace('.', ',')};${cleanNote}`;
+      }).join('\n');
 
       const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -1081,9 +1151,51 @@
       showToast('File CSV scaricato', '✓', false);
     }
 
-    // =========================================================================
-    // NAVIGAZIONE E UTILITY UI
-    // =========================================================================
+    function exportBackupJSON() {
+      const payload = {
+        app: 'quanto_vale_il_mio_tempo',
+        exportedAt: new Date().toISOString(),
+        settings,
+        shifts: getSavedShifts()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup_turni_${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON scaricato', '✓', false);
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.settings) {
+            settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+            localStorage.setItem('turni_extra_settings_v4', JSON.stringify(settings));
+            populateSettingsInputs();
+            updateStandbyButtonLabels();
+          }
+          if (Array.isArray(parsed.shifts)) {
+            localStorage.setItem('turni_extra_history_v4', JSON.stringify(parsed.shifts));
+            renderHistory();
+          }
+          showToast('Backup ripristinato con successo', '✓', false);
+        } catch (err) {
+          showToast('File backup non valido', '⚠️', false);
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
     function switchTab(tabName) {
       ['calc', 'target', 'history'].forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
@@ -1100,10 +1212,7 @@
 
     function getTodayISO() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     function getCurrentTimeHHMM() {
