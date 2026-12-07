@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="CalcoloRep" />
+  <meta name="apple-mobile-web-app-title" content="Quanto vale?" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Calcolatore Straordinari & Reperibilità</title>
-<link rel="apple-touch-icon" href="icon.PNG">
+  <title>Quanto vale il mio tempo?</title>
+  <link rel="apple-touch-icon" href="icon.PNG" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -49,7 +50,6 @@
       -webkit-appearance: none;
       appearance: none;
     }
-    /* Nascondi scrollbar orizzontale sui chip */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -74,19 +74,18 @@
     <div class="max-w-lg mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
-          <!-- Icona Orologio/Croce Sanitaria -->
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
           </svg>
         </div>
         <div>
-          <h1 class="text-base font-bold tracking-tight leading-tight">Turni & Extra</h1>
+          <h1 class="text-base font-bold tracking-tight leading-tight">Quanto vale il mio tempo?</h1>
           <p id="header-clock" class="text-xs text-slate-500 dark:text-slate-400 font-medium">--:--</p>
         </div>
       </div>
 
-      <div id="red-day-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60">
-        Giorno Rosso • 24h
+      <div id="festivo-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60">
+        Festivo • 24h
       </div>
     </div>
   </header>
@@ -102,10 +101,10 @@
       <!-- Card Risultato Principale -->
       <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 dark:from-slate-900 dark:via-slate-800/90 dark:to-emerald-950/40 text-white p-5 shadow-xl border border-slate-700/60 relative overflow-hidden">
         <div class="absolute -right-8 -top-8 w-36 h-36 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
-        
-        <div class="flex items-start justify-between">
+
+        <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="text-xs uppercase tracking-wider font-semibold text-emerald-400">Netto Stimato in Tasca</span>
+            <span class="text-xs uppercase tracking-wider font-semibold text-emerald-400">Guadagno netto stimato</span>
             <div class="mt-1 flex items-baseline gap-2">
               <span id="calc-net-total" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">0,00 €</span>
             </div>
@@ -116,34 +115,38 @@
             </p>
           </div>
 
-          <!-- Toggle Live in corso -->
-          <button id="btn-live-toggle" type="button" onclick="toggleLiveMode()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-600/70 transition flex items-center gap-1.5">
+          <button id="btn-live-toggle" type="button" onclick="toggleLiveMode()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-600/70 transition flex items-center gap-1.5 shrink-0">
             <span id="live-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
             <span id="live-text">In corso</span>
           </button>
         </div>
 
-        <!-- Dettaglio Voci -->
-        <div class="mt-5 pt-4 border-t border-slate-700/70 grid grid-cols-3 gap-2 text-center">
-          <div class="bg-white/5 rounded-2xl p-2.5">
-            <p class="text-[11px] text-slate-400 font-medium">Diurno</p>
-            <p id="calc-day-time" class="text-xs font-bold text-white mt-0.5">0h 00m</p>
-            <p id="calc-day-net" class="text-xs font-semibold text-emerald-400 mt-0.5">0,00 €</p>
+        <!-- Dettaglio 3 Fasce + Reperibilità -->
+        <div class="mt-5 pt-4 border-t border-slate-700/70 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div class="bg-white/5 rounded-2xl p-2">
+            <p class="text-[10px] text-slate-400 font-medium leading-tight">Straord. Diurno</p>
+            <p id="calc-diurno-time" class="text-xs font-bold text-white mt-0.5">0h 00m</p>
+            <p id="calc-diurno-net" class="text-xs font-semibold text-emerald-400 mt-0.5">0,00 €</p>
           </div>
-          <div class="bg-white/5 rounded-2xl p-2.5">
-            <p class="text-[11px] text-slate-400 font-medium">Notturno</p>
-            <p id="calc-night-time" class="text-xs font-bold text-white mt-0.5">0h 00m</p>
-            <p id="calc-night-net" class="text-xs font-semibold text-emerald-400 mt-0.5">0,00 €</p>
+          <div class="bg-white/5 rounded-2xl p-2">
+            <p class="text-[10px] text-slate-400 font-medium leading-tight">Festivo o Notturno</p>
+            <p id="calc-fn-time" class="text-xs font-bold text-white mt-0.5">0h 00m</p>
+            <p id="calc-fn-net" class="text-xs font-semibold text-emerald-400 mt-0.5">0,00 €</p>
           </div>
-          <div class="bg-white/5 rounded-2xl p-2.5">
-            <p class="text-[11px] text-slate-400 font-medium">Reperibilità</p>
+          <div class="bg-white/5 rounded-2xl p-2">
+            <p class="text-[10px] text-slate-400 font-medium leading-tight">Festivo Notturno</p>
+            <p id="calc-fnotte-time" class="text-xs font-bold text-white mt-0.5">0h 00m</p>
+            <p id="calc-fnotte-net" class="text-xs font-semibold text-emerald-400 mt-0.5">0,00 €</p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-2">
+            <p class="text-[10px] text-slate-400 font-medium leading-tight">Reperibilità</p>
             <p id="calc-standby-label" class="text-xs font-bold text-white mt-0.5">Nessuna</p>
             <p id="calc-standby-net" class="text-xs font-semibold text-emerald-400 mt-0.5">0,00 €</p>
           </div>
         </div>
       </div>
 
-      <!-- Controlli Data e Giorno Rosso -->
+      <!-- Controlli Data e Festivo -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-4">
         <div class="grid grid-cols-2 gap-3 items-end">
           <div>
@@ -151,9 +154,9 @@
             <input type="date" id="calc-date" onchange="handleDateChange('calc')" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
-            <button type="button" id="calc-redday-btn" onclick="toggleManualRedDay('calc')" class="w-full py-2.5 px-3 rounded-2xl text-sm font-semibold border transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
-              <span id="calc-redday-indicator" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-              <span>Giorno Rosso</span>
+            <button type="button" id="calc-festivo-btn" onclick="toggleManualFestivo('calc')" class="w-full py-2.5 px-3 rounded-2xl text-sm font-semibold border transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+              <span id="calc-festivo-indicator" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+              <span>Festivo</span>
             </button>
           </div>
         </div>
@@ -217,14 +220,14 @@
       <!-- Card Risultato Obiettivo -->
       <div class="rounded-3xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-5 shadow-xl border border-emerald-700/50 relative overflow-hidden">
         <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-emerald-400/15 rounded-full blur-2xl pointer-events-none"></div>
-        
+
         <span class="text-xs uppercase tracking-wider font-semibold text-emerald-300">Orario di Uscita Consigliato</span>
         <div class="mt-1 flex items-baseline gap-2.5">
           <span id="target-exit-time" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">--:--</span>
           <span id="target-nextday-badge" class="hidden px-2 py-0.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">Domani (+1g)</span>
         </div>
         <p id="target-summary-text" class="mt-1.5 text-xs text-emerald-100/90">
-          Inserisci l'ora di ingresso e l'importo netto desiderato.
+          Inserisci l'ora di ingresso e il guadagno netto desiderato.
         </p>
 
         <!-- Dettaglio ore necessarie -->
@@ -234,11 +237,11 @@
             <p id="target-total-dur" class="text-xs font-bold text-white mt-0.5">0h 00m</p>
           </div>
           <div class="bg-white/5 rounded-2xl p-2.5">
-            <p class="text-[11px] text-emerald-200/70">Diurno / Notturno</p>
+            <p class="text-[11px] text-emerald-200/70">Diurno / Magg. FN</p>
             <p id="target-split-dur" class="text-xs font-bold text-white mt-0.5">0h / 0h</p>
           </div>
           <div class="bg-white/5 rounded-2xl p-2.5">
-            <p class="text-[11px] text-emerald-200/70">Netto Raggiunto</p>
+            <p class="text-[11px] text-emerald-200/70">Guadagno Netto</p>
             <p id="target-actual-net" class="text-xs font-bold text-emerald-300 mt-0.5">0,00 €</p>
           </div>
         </div>
@@ -252,9 +255,9 @@
             <input type="date" id="target-date" onchange="handleDateChange('target')" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
-            <button type="button" id="target-redday-btn" onclick="toggleManualRedDay('target')" class="w-full py-2.5 px-3 rounded-2xl text-sm font-semibold border transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
-              <span id="target-redday-indicator" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-              <span>Giorno Rosso</span>
+            <button type="button" id="target-festivo-btn" onclick="toggleManualFestivo('target')" class="w-full py-2.5 px-3 rounded-2xl text-sm font-semibold border transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+              <span id="target-festivo-indicator" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+              <span>Festivo</span>
             </button>
           </div>
         </div>
@@ -270,16 +273,16 @@
           <input type="time" id="target-start" onchange="calculateTargetExit()" oninput="calculateTargetExit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
-        <!-- Importo Netto Desiderato -->
+        <!-- Guadagno Netto Desiderato -->
         <div>
-          <label for="target-amount" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Obiettivo Netto in tasca (€)</label>
+          <label for="target-amount" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Obiettivo guadagno netto (€)</label>
           <div class="relative">
             <input type="number" step="1" min="1" max="500" id="target-amount" value="60" onchange="calculateTargetExit()" oninput="calculateTargetExit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl pl-4 pr-10 py-3 text-lg font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">€</span>
           </div>
-          <!-- Preset rapidi -->
+          <!-- Preset rapidi (40 € al posto di 39 €) -->
           <div class="flex gap-2 mt-2 overflow-x-auto no-scrollbar pb-1">
-            <button type="button" onclick="setTargetPreset(39)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">39 €</button>
+            <button type="button" onclick="setTargetPreset(40)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">40 €</button>
             <button type="button" onclick="setTargetPreset(50)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">50 €</button>
             <button type="button" onclick="setTargetPreset(60)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">60 €</button>
             <button type="button" onclick="setTargetPreset(80)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">80 €</button>
@@ -314,7 +317,7 @@
       <div class="rounded-3xl bg-slate-900 text-white p-5 shadow-lg border border-slate-800">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-xs uppercase tracking-wider font-semibold text-emerald-400">Totale Turni Salvati</span>
+            <span class="text-xs uppercase tracking-wider font-semibold text-emerald-400">Guadagno Netto Turni Salvati</span>
             <p id="hist-total-net" class="text-3xl font-extrabold mt-1">0,00 € <span class="text-xs font-normal text-slate-400">netti</span></p>
           </div>
           <button type="button" onclick="exportHistoryCSV()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300 border border-slate-700 transition">
@@ -333,26 +336,32 @@
           <h2 class="text-sm font-bold">Elenco Turni Registrati</h2>
           <button type="button" onclick="clearAllHistory()" class="text-xs text-rose-500 hover:underline font-medium">Svuota tutto</button>
         </div>
-        <div id="history-list" class="space-y-2.5">
-          <!-- Popolato via JS -->
-        </div>
+        <div id="history-list" class="space-y-2.5"></div>
       </div>
 
-      <!-- Parametri Cedolino (Modificabili) -->
+      <!-- Parametri Cedolino & Maggiorazioni (Modificabili) -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold">Parametri Contratto / Cedolino</h2>
+          <h2 class="text-sm font-bold">Parametri Contratto & Maggiorazioni</h2>
           <button type="button" onclick="resetSettings()" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">Ripristina default</button>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Straord. Diurno (€/h lordo)</label>
-            <input type="number" step="0.00001" id="cfg-day-rate" onchange="saveSettings()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold" />
+          <div class="col-span-2">
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Importo Base Straordinario (€/h lordo)</label>
+            <input type="number" step="0.01" id="cfg-base-rate" onchange="saveSettings()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Straord. Notturno (€/h lordo)</label>
-            <input type="number" step="0.00001" id="cfg-night-rate" onchange="saveSettings()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold" />
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Magg. Straord. Diurno (€/h)</label>
+            <input type="number" step="0.01" id="cfg-magg-diurno" onchange="saveSettings()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Magg. Festivo o Notturno (€/h)</label>
+            <input type="number" step="0.01" id="cfg-magg-fn" onchange="saveSettings()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Magg. Festivo Notturno (€/h)</label>
+            <input type="number" step="0.01" id="cfg-magg-fnotte" onchange="saveSettings()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold" />
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">Reperibilità 105C (€/h lordo)</label>
@@ -363,11 +372,11 @@
             <input type="number" step="0.01" id="cfg-net-pct" onchange="saveSettings()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Inizio Notte (ora)</label>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Inizio Fascia Notturna (ora)</label>
             <input type="number" min="0" max="23" id="cfg-night-start" onchange="saveSettings()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Fine Notte (ora)</label>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Fine Fascia Notturna (ora)</label>
             <input type="number" min="0" max="23" id="cfg-night-end" onchange="saveSettings()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold" />
           </div>
         </div>
@@ -379,7 +388,7 @@
           <span>📱</span> Come usarla come App su iPhone
         </p>
         <p class="leading-relaxed opacity-90">
-          Apri questo file in <strong>Safari</strong>, tocca il pulsante <strong>Condividi</strong> (il quadrato con la freccia verso l'alto) e seleziona <strong>"Aggiungi alla schermata Home"</strong>. Tutti i dati e i turni salvati resteranno memorizzati offline sul tuo telefono.
+          Apri questo indirizzo in <strong>Safari</strong>, tocca il pulsante <strong>Condividi</strong> e seleziona <strong>"Aggiungi alla schermata Home"</strong>. Tutti i turni salvati e i parametri restano memorizzati sul dispositivo.
         </p>
       </div>
     </section>
@@ -414,11 +423,13 @@
 
   <script>
     // =========================================================================
-    // CONFIGURAZIONE DEFAULT (DAL CEDOLINO DELL'UTENTE)
+    // CONFIGURAZIONE BASE E MAGGIORAZIONI
     // =========================================================================
     const DEFAULT_SETTINGS = {
-      dayRate: 14.42000,       // Straordinario diurno (€/h lordo)
-      nightRate: 18.74487,     // Straordinario notturno (+30%, €/h lordo)
+      baseRate: 14.42,         // Importo base straordinario (€/h lordo)
+      maggDiurno: 2.16,        // Maggiorazione straordinario diurno (€/h)
+      maggFestivoOrNotte: 4.32,// Maggiorazione straordinario festivo o notturno (€/h)
+      maggFestivoNotte: 7.20,  // Maggiorazione straordinario festivo notturno (€/h)
       standbyRate: 1.80,       // Indennità pronta disponibilità 105C (€/h lordo)
       netFactor: 0.5680,       // 56.80% netto in tasca
       nightStartHour: 22,      // Inizio fascia notturna (22:00)
@@ -427,10 +438,10 @@
 
     let settings = { ...DEFAULT_SETTINGS };
     let state = {
-      calcStandby: 0,          // 0, 12, 24
-      targetStandby: 0,        // 0, 12, 24
-      calcRedDay: false,
-      targetRedDay: false,
+      calcStandby: 0,
+      targetStandby: 0,
+      calcFestivo: false,
+      targetFestivo: false,
       liveMode: false,
       liveInterval: null
     };
@@ -472,11 +483,11 @@
     });
 
     // =========================================================================
-    // GESTIONE IMPOSTAZIONI & LOCALSTORAGE
+    // IMPOSTAZIONI & LOCALSTORAGE
     // =========================================================================
     function loadSettings() {
       try {
-        const saved = localStorage.getItem('turni_extra_settings_v1');
+        const saved = localStorage.getItem('turni_extra_settings_v2');
         if (saved) {
           settings = { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
         }
@@ -488,8 +499,10 @@
     }
 
     function populateSettingsInputs() {
-      document.getElementById('cfg-day-rate').value = settings.dayRate;
-      document.getElementById('cfg-night-rate').value = settings.nightRate;
+      document.getElementById('cfg-base-rate').value = settings.baseRate;
+      document.getElementById('cfg-magg-diurno').value = settings.maggDiurno;
+      document.getElementById('cfg-magg-fn').value = settings.maggFestivoOrNotte;
+      document.getElementById('cfg-magg-fnotte').value = settings.maggFestivoNotte;
       document.getElementById('cfg-standby-rate').value = settings.standbyRate;
       document.getElementById('cfg-net-pct').value = (settings.netFactor * 100).toFixed(2);
       document.getElementById('cfg-night-start').value = settings.nightStartHour;
@@ -497,37 +510,43 @@
     }
 
     function saveSettings() {
-      const dayRate = parseFloat(document.getElementById('cfg-day-rate').value) || DEFAULT_SETTINGS.dayRate;
-      const nightRate = parseFloat(document.getElementById('cfg-night-rate').value) || DEFAULT_SETTINGS.nightRate;
-      const standbyRate = parseFloat(document.getElementById('cfg-standby-rate').value) || DEFAULT_SETTINGS.standbyRate;
-      const netPct = parseFloat(document.getElementById('cfg-net-pct').value) || (DEFAULT_SETTINGS.netFactor * 100);
-      const nightStartHour = parseInt(document.getElementById('cfg-night-start').value, 10);
-      const nightEndHour = parseInt(document.getElementById('cfg-night-end').value, 10);
-
-      settings = {
-        dayRate,
-        nightRate,
-        standbyRate,
-        netFactor: netPct / 100,
-        nightStartHour: isNaN(nightStartHour) ? 22 : nightStartHour,
-        nightEndHour: isNaN(nightEndHour) ? 6 : nightEndHour
+      const parseNum = (id, fallback) => {
+        const v = parseFloat(document.getElementById(id).value);
+        return isNaN(v) ? fallback : v;
+      };
+      const parseIntVal = (id, fallback) => {
+        const v = parseInt(document.getElementById(id).value, 10);
+        return isNaN(v) ? fallback : v;
       };
 
-      localStorage.setItem('turni_extra_settings_v1', JSON.stringify(settings));
+      const netPct = parseNum('cfg-net-pct', DEFAULT_SETTINGS.netFactor * 100);
+
+      settings = {
+        baseRate: parseNum('cfg-base-rate', DEFAULT_SETTINGS.baseRate),
+        maggDiurno: parseNum('cfg-magg-diurno', DEFAULT_SETTINGS.maggDiurno),
+        maggFestivoOrNotte: parseNum('cfg-magg-fn', DEFAULT_SETTINGS.maggFestivoOrNotte),
+        maggFestivoNotte: parseNum('cfg-magg-fnotte', DEFAULT_SETTINGS.maggFestivoNotte),
+        standbyRate: parseNum('cfg-standby-rate', DEFAULT_SETTINGS.standbyRate),
+        netFactor: netPct / 100,
+        nightStartHour: parseIntVal('cfg-night-start', DEFAULT_SETTINGS.nightStartHour),
+        nightEndHour: parseIntVal('cfg-night-end', DEFAULT_SETTINGS.nightEndHour)
+      };
+
+      localStorage.setItem('turni_extra_settings_v2', JSON.stringify(settings));
       updateStandbyButtonLabels();
       calculateEarnings();
       calculateTargetExit();
-      showToast('Parametri aggiornati');
+      showToast('Parametri e maggiorazioni aggiornati');
     }
 
     function resetSettings() {
       settings = { ...DEFAULT_SETTINGS };
-      localStorage.setItem('turni_extra_settings_v1', JSON.stringify(settings));
+      localStorage.setItem('turni_extra_settings_v2', JSON.stringify(settings));
       populateSettingsInputs();
       updateStandbyButtonLabels();
       calculateEarnings();
       calculateTargetExit();
-      showToast('Valori cedolino ripristinati');
+      showToast('Valori predefiniti ripristinati');
     }
 
     function updateStandbyButtonLabels() {
@@ -540,9 +559,9 @@
     }
 
     // =========================================================================
-    // LOGICA DATA E GIORNO ROSSO (DOMENICHE E FESTIVI = 24 ORE)
+    // LOGICA DATA E FESTIVO (DOMENICHE E FESTIVI = 24 ORE)
     // =========================================================================
-    function isDateRedDay(dateStr) {
+    function isDateFestivo(dateStr) {
       if (!dateStr) return false;
       const [y, m, d] = dateStr.split('-').map(Number);
       const dateObj = new Date(y, m - 1, d);
@@ -554,37 +573,35 @@
 
     function handleDateChange(mode) {
       const dateInput = document.getElementById(`${mode}-date`).value;
-      const autoRed = isDateRedDay(dateInput);
-      setRedDayState(mode, autoRed);
+      const autoFestivo = isDateFestivo(dateInput);
+      setFestivoState(mode, autoFestivo);
     }
 
-    function toggleManualRedDay(mode) {
-      const current = mode === 'calc' ? state.calcRedDay : state.targetRedDay;
-      setRedDayState(mode, !current);
+    function toggleManualFestivo(mode) {
+      const current = mode === 'calc' ? state.calcFestivo : state.targetFestivo;
+      setFestivoState(mode, !current);
     }
 
-    function setRedDayState(mode, isRed) {
+    function setFestivoState(mode, isFestivo) {
       if (mode === 'calc') {
-        state.calcRedDay = isRed;
+        state.calcFestivo = isFestivo;
       } else {
-        state.targetRedDay = isRed;
+        state.targetFestivo = isFestivo;
       }
 
-      const btn = document.getElementById(`${mode}-redday-btn`);
-      const ind = document.getElementById(`${mode}-redday-indicator`);
-      const headerBadge = document.getElementById('red-day-badge');
+      const btn = document.getElementById(`${mode}-festivo-btn`);
+      const ind = document.getElementById(`${mode}-festivo-indicator`);
+      const headerBadge = document.getElementById('festivo-badge');
 
-      if (isRed) {
+      if (isFestivo) {
         btn.className = 'w-full py-2.5 px-3 rounded-2xl text-sm font-bold border transition flex items-center justify-center gap-2 bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300';
         ind.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
         headerBadge.classList.remove('hidden');
-        // Regola utente: nei giorni rossi si attiva l'indennità da 24 ore
         selectStandby(mode, 24);
       } else {
         btn.className = 'w-full py-2.5 px-3 rounded-2xl text-sm font-semibold border transition flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200';
         ind.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
         headerBadge.classList.add('hidden');
-        // Se era selezionato 24h in automatico, torna a 0 (Nessuna)
         const curSb = mode === 'calc' ? state.calcStandby : state.targetStandby;
         if (curSb === 24) {
           selectStandby(mode, 0);
@@ -615,18 +632,39 @@
     }
 
     // =========================================================================
-    // MOTORE DI CALCOLO MINUTO PER MINUTO (GESTIONE MEZZANOTTE & FASCE)
+    // MOTORE DI CALCOLO CON 3 FASCE E BASE + MAGGIORAZIONE
     // =========================================================================
     function isNightMinute(minuteOfDay) {
-      // minuteOfDay: 0 .. 1439
       const startMin = settings.nightStartHour * 60;
       const endMin = settings.nightEndHour * 60;
       if (startMin > endMin) {
-        // Esempio classico: dalle 22:00 (1320) alle 06:00 (360)
         return minuteOfDay >= startMin || minuteOfDay < endMin;
       } else {
         return minuteOfDay >= startMin && minuteOfDay < endMin;
       }
+    }
+
+    function getMinuteBracket(minuteOfDay, isFestivo) {
+      const isNight = isNightMinute(minuteOfDay);
+      if (isFestivo && isNight) {
+        // Straordinario festivo notturno: base + maggFestivoNotte
+        return {
+          key: 'fnotte',
+          grossRate: settings.baseRate + settings.maggFestivoNotte
+        };
+      }
+      if (isFestivo || isNight) {
+        // Straordinario festivo o notturno: base + maggFestivoOrNotte
+        return {
+          key: 'fn',
+          grossRate: settings.baseRate + settings.maggFestivoOrNotte
+        };
+      }
+      // Straordinario diurno: base + maggDiurno
+      return {
+        key: 'diurno',
+        grossRate: settings.baseRate + settings.maggDiurno
+      };
     }
 
     function timeStrToMinutes(hhmm) {
@@ -665,7 +703,7 @@
       let crossesMidnight = false;
 
       if (endMin < startMin) {
-        endMin += 1440; // Turno notturno che scavalca la mezzanotte
+        endMin += 1440;
         crossesMidnight = true;
       }
 
@@ -673,42 +711,52 @@
       if (crossesMidnight) nextDayTag.classList.remove('hidden');
       else nextDayTag.classList.add('hidden');
 
-      let dayMinutes = 0;
-      let nightMinutes = 0;
+      let diurnoMins = 0;
+      let fnMins = 0;
+      let fnotteMins = 0;
+
+      let diurnoGross = 0;
+      let fnGross = 0;
+      let fnotteGross = 0;
 
       for (let m = startMin; m < endMin; m++) {
         const mod = m % 1440;
-        if (isNightMinute(mod)) {
-          nightMinutes++;
+        const bracket = getMinuteBracket(mod, state.calcFestivo);
+        const perMinGross = bracket.grossRate / 60;
+
+        if (bracket.key === 'diurno') {
+          diurnoMins++;
+          diurnoGross += perMinGross;
+        } else if (bracket.key === 'fn') {
+          fnMins++;
+          fnGross += perMinGross;
         } else {
-          dayMinutes++;
+          fnotteMins++;
+          fnotteGross += perMinGross;
         }
       }
 
-      const totalMinutes = dayMinutes + nightMinutes;
-      const dayGross = (dayMinutes / 60) * settings.dayRate;
-      const nightGross = (nightMinutes / 60) * settings.nightRate;
+      const totalMinutes = diurnoMins + fnMins + fnotteMins;
       const standbyGross = state.calcStandby * settings.standbyRate;
 
-      const totalGross = dayGross + nightGross + standbyGross;
+      const totalGross = diurnoGross + fnGross + fnotteGross + standbyGross;
       const totalNet = totalGross * settings.netFactor;
-
-      const dayNet = dayGross * settings.netFactor;
-      const nightNet = nightGross * settings.netFactor;
-      const standbyNet = standbyGross * settings.netFactor;
 
       document.getElementById('calc-net-total').textContent = formatEuro(totalNet);
       document.getElementById('calc-gross-total').textContent = formatEuro(totalGross);
       document.getElementById('calc-duration-label').textContent = formatDuration(totalMinutes);
 
-      document.getElementById('calc-day-time').textContent = formatDuration(dayMinutes);
-      document.getElementById('calc-day-net').textContent = formatEuro(dayNet);
+      document.getElementById('calc-diurno-time').textContent = formatDuration(diurnoMins);
+      document.getElementById('calc-diurno-net').textContent = formatEuro(diurnoGross * settings.netFactor);
 
-      document.getElementById('calc-night-time').textContent = formatDuration(nightMinutes);
-      document.getElementById('calc-night-net').textContent = formatEuro(nightNet);
+      document.getElementById('calc-fn-time').textContent = formatDuration(fnMins);
+      document.getElementById('calc-fn-net').textContent = formatEuro(fnGross * settings.netFactor);
+
+      document.getElementById('calc-fnotte-time').textContent = formatDuration(fnotteMins);
+      document.getElementById('calc-fnotte-net').textContent = formatEuro(fnotteGross * settings.netFactor);
 
       document.getElementById('calc-standby-label').textContent = state.calcStandby === 0 ? 'Nessuna' : `${state.calcStandby} ore`;
-      document.getElementById('calc-standby-net').textContent = formatEuro(standbyNet);
+      document.getElementById('calc-standby-net').textContent = formatEuro(standbyGross * settings.netFactor);
 
       return {
         date: document.getElementById('calc-date').value,
@@ -716,8 +764,9 @@
         endStr,
         crossesMidnight,
         totalMinutes,
-        dayMinutes,
-        nightMinutes,
+        diurnoMins,
+        fnMins,
+        fnotteMins,
         standbyHours: state.calcStandby,
         totalGross,
         totalNet
@@ -768,7 +817,7 @@
     }
 
     // =========================================================================
-    // TAB 2: CALCOLO ORA DI USCITA PER OBIETTIVO NETTO
+    // TAB 2: CALCOLO ORA DI USCITA PER GUADAGNO NETTO
     // =========================================================================
     function setTargetPreset(amount) {
       document.getElementById('target-amount').value = amount;
@@ -786,19 +835,18 @@
 
       let currentNet = standbyNet;
       let elapsedMinutes = 0;
-      let dayMinutes = 0;
-      let nightMinutes = 0;
+      let diurnoMins = 0;
+      let extraMins = 0;
 
-      // Simulazione minuto per minuto fino a raggiungere l'obiettivo (max 24 ore = 1440 min)
       while (currentNet < targetNet && elapsedMinutes < 1440) {
         const mod = (startMin + elapsedMinutes) % 1440;
-        if (isNightMinute(mod)) {
-          nightMinutes++;
-          currentNet += (settings.nightRate / 60) * settings.netFactor;
-        } else {
-          dayMinutes++;
-          currentNet += (settings.dayRate / 60) * settings.netFactor;
-        }
+        const bracket = getMinuteBracket(mod, state.targetFestivo);
+        const minuteNet = (bracket.grossRate / 60) * settings.netFactor;
+
+        if (bracket.key === 'diurno') diurnoMins++;
+        else extraMins++;
+
+        currentNet += minuteNet;
         elapsedMinutes++;
       }
 
@@ -812,7 +860,7 @@
       else badge.classList.add('hidden');
 
       document.getElementById('target-total-dur').textContent = formatDuration(elapsedMinutes);
-      document.getElementById('target-split-dur').textContent = `${formatDuration(dayMinutes)} / ${formatDuration(nightMinutes)}`;
+      document.getElementById('target-split-dur').textContent = `${formatDuration(diurnoMins)} / ${formatDuration(extraMins)}`;
       document.getElementById('target-actual-net').textContent = formatEuro(currentNet);
 
       if (elapsedMinutes === 0) {
@@ -827,7 +875,7 @@
     // =========================================================================
     function getSavedShifts() {
       try {
-        return JSON.parse(localStorage.getItem('turni_extra_history_v1') || '[]');
+        return JSON.parse(localStorage.getItem('turni_extra_history_v2') || '[]');
       } catch (e) {
         return [];
       }
@@ -845,20 +893,20 @@
         id: Date.now(),
         ...data
       });
-      localStorage.setItem('turni_extra_history_v1', JSON.stringify(shifts));
+      localStorage.setItem('turni_extra_history_v2', JSON.stringify(shifts));
       renderHistory();
       showToast('Turno salvato nello storico!');
     }
 
     function deleteShift(id) {
       const shifts = getSavedShifts().filter(s => s.id !== id);
-      localStorage.setItem('turni_extra_history_v1', JSON.stringify(shifts));
+      localStorage.setItem('turni_extra_history_v2', JSON.stringify(shifts));
       renderHistory();
       showToast('Turno rimosso');
     }
 
     function clearAllHistory() {
-      localStorage.removeItem('turni_extra_history_v1');
+      localStorage.removeItem('turni_extra_history_v2');
       renderHistory();
       showToast('Storico svuotato');
     }
@@ -900,7 +948,7 @@
                 ${sbBadge}
               </div>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                Durata: ${formatDuration(s.totalMinutes)} (D: ${formatDuration(s.dayMinutes)}, N: ${formatDuration(s.nightMinutes)}) • Lordo: ${formatEuro(s.totalGross)}
+                Durata: ${formatDuration(s.totalMinutes)} • Lordo: ${formatEuro(s.totalGross)}
               </p>
             </div>
             <div class="flex items-center gap-3">
@@ -922,16 +970,16 @@
         showToast('Nessun dato da esportare', '⚠️');
         return;
       }
-      const header = 'Data;Ingresso;Uscita;Minuti_Totali;Minuti_Diurni;Minuti_Notturni;Ore_Reperibilita;Lordo_EUR;Netto_EUR\n';
+      const header = 'Data;Ingresso;Uscita;Minuti_Totali;Minuti_Diurni;Minuti_Festivo_o_Notturno;Minuti_Festivo_Notturno;Ore_Reperibilita;Lordo_EUR;Netto_EUR\n';
       const rows = shifts.map(s =>
-        `${s.date};${s.startStr};${s.endStr};${s.totalMinutes};${s.dayMinutes};${s.nightMinutes};${s.standbyHours};${s.totalGross.toFixed(2).replace('.', ',')};${s.totalNet.toFixed(2).replace('.', ',')}`
+        `${s.date};${s.startStr};${s.endStr};${s.totalMinutes};${s.diurnoMins || 0};${s.fnMins || 0};${s.fnotteMins || 0};${s.standbyHours};${s.totalGross.toFixed(2).replace('.', ',')};${s.totalNet.toFixed(2).replace('.', ',')}`
       ).join('\n');
 
       const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `turni_straordinari_${getTodayISO()}.csv`;
+      a.download = `quanto_vale_il_mio_tempo_${getTodayISO()}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
