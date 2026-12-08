@@ -167,6 +167,14 @@
           </button>
         </div>
 
+        <!-- Avviso chiamata successiva stesso turno di reperibilità -->
+        <div id="calc-repeat-banner" class="hidden mt-2.5 px-3 py-2 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-[11px] text-amber-200 flex items-center justify-between gap-2">
+          <span id="calc-repeat-text" class="leading-snug">Chiamata successiva nello stesso turno: indennità esclusa.</span>
+          <button type="button" id="calc-ind-override-btn" onclick="toggleStandbyInclusion('calc')" class="px-2 py-0.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-100 font-bold shrink-0">
+            Includi ind.
+          </button>
+        </div>
+
         <!-- Barra avanzamento obiettivo in modalità Live -->
         <div id="live-progress-box" class="hidden mt-3 pt-2.5 border-t border-slate-700/60 space-y-1">
           <div class="flex items-center justify-between text-[11px] font-semibold">
@@ -180,7 +188,7 @@
         </div>
 
         <!-- Dettaglio 3 Fasce -->
-        <div class="mt-3.5 pt-3 border-t border-slate-700/70 grid grid-cols-3 gap-2 text-center">
+        <div class="mt-3 pt-3 border-t border-slate-700/70 grid grid-cols-3 gap-2 text-center">
           <div class="bg-white/5 rounded-2xl py-2 px-1.5">
             <p class="text-[10px] text-slate-400 font-medium leading-tight">Diurno</p>
             <p id="calc-diurno-time" class="text-xs font-bold text-white mt-0.5">--</p>
@@ -221,7 +229,7 @@
               Imposta Adesso
             </button>
           </div>
-          <input type="time" id="calc-start" oninput="clearCalcPreviewOnEdit()" onchange="clearCalcPreviewOnEdit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="time" id="calc-start" oninput="handleStartChange('calc')" onchange="handleStartChange('calc')" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <!-- Ora Fine -->
@@ -279,7 +287,15 @@
           Imposta ingresso e obiettivo, poi premi <strong>Calcola uscita</strong>.
         </p>
 
-        <div class="mt-3.5 pt-3 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
+        <!-- Avviso chiamata successiva stesso turno di reperibilità -->
+        <div id="target-repeat-banner" class="hidden mt-2.5 px-3 py-2 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-[11px] text-amber-200 flex items-center justify-between gap-2">
+          <span id="target-repeat-text" class="leading-snug">Chiamata successiva nello stesso turno: indennità esclusa.</span>
+          <button type="button" id="target-ind-override-btn" onclick="toggleStandbyInclusion('target')" class="px-2 py-0.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-100 font-bold shrink-0">
+            Includi ind.
+          </button>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
           <div class="bg-white/5 rounded-2xl py-2 px-1.5">
             <p class="text-[10px] text-emerald-200/70 leading-tight">Durata</p>
             <p id="target-total-dur" class="text-xs font-bold text-white mt-0.5">--</p>
@@ -315,7 +331,7 @@
               Imposta Adesso
             </button>
           </div>
-          <input type="time" id="target-start" oninput="clearTargetPreviewOnEdit()" onchange="clearTargetPreviewOnEdit()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="time" id="target-start" oninput="handleStartChange('target')" onchange="handleStartChange('target')" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2 text-lg font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <div>
@@ -491,6 +507,10 @@
       targetFestivo: false,
       calcCalculated: false,
       targetCalculated: false,
+      calcIncludeStandby: true,
+      targetIncludeStandby: true,
+      calcManualStandbyOverride: false,
+      targetManualStandbyOverride: false,
       liveMode: false,
       liveInterval: null
     };
@@ -517,6 +537,104 @@
       const day = ((h + l - 7 * m + 114) % 31) + 1;
       const easterMonday = new Date(year, month - 1, day + 1);
       return `${year}-${String(easterMonday.getMonth() + 1).padStart(2, '0')}-${String(easterMonday.getDate()).padStart(2, '0')}`;
+    }
+
+    function addDaysISO(dateStr, deltaDays) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    /**
+     * Determina la finestra di reperibilità a cui appartiene una chiamata:
+     * - Feriale (lun-sab non festivo): 20:00 giorno D -> 08:00 giorno D+1 (12h)
+     * - Festivo: 08:00 giorno D -> 08:00 giorno D+1 (24h)
+     * Se l'ora di ingresso è < 08:00, la chiamata appartiene alla finestra iniziata il giorno precedente (D-1).
+     */
+    function getStandbyWindowInfo(dateStr, startStr) {
+      if (!dateStr) return { key: '', hours: 12, label: '' };
+      const startMin = timeStrToMinutes(startStr || '20:00');
+      const anchorDate = startMin < 480 ? addDaysISO(dateStr, -1) : dateStr;
+      const anchorFestivo = isDateFestivo(anchorDate);
+
+      if (anchorFestivo) {
+        const endDate = addDaysISO(anchorDate, 1);
+        return {
+          key: `fest24_${anchorDate}`,
+          hours: 24,
+          label: `Festivo ${anchorDate.split('-').reverse().join('/')} 08:00 → ${endDate.split('-').reverse().join('/')} 08:00`
+        };
+      } else {
+        const endDate = addDaysISO(anchorDate, 1);
+        return {
+          key: `fer12_${anchorDate}`,
+          hours: 12,
+          label: `Feriale ${anchorDate.split('-').reverse().join('/')} 20:00 → ${endDate.split('-').reverse().join('/')} 08:00`
+        };
+      }
+    }
+
+    function getExistingCallsInWindow(windowKey, savedShifts = null) {
+      if (!windowKey) return [];
+      const shifts = savedShifts || getSavedShifts();
+      return shifts.filter(s => {
+        if (s.standbyWindowKey) return s.standbyWindowKey === windowKey;
+        const fallbackInfo = getStandbyWindowInfo(s.date, s.startStr);
+        return fallbackInfo.key === windowKey;
+      });
+    }
+
+    function refreshStandbyAutoState(mode) {
+      const dateStr = document.getElementById(`${mode}-date`).value;
+      const startStr = document.getElementById(`${mode}-start`).value;
+      const winInfo = getStandbyWindowInfo(dateStr, startStr);
+      const existingCalls = getExistingCallsInWindow(winInfo.key);
+      const isSubsequentCall = existingCalls.length > 0;
+
+      const manualOverride = mode === 'calc' ? state.calcManualStandbyOverride : state.targetManualStandbyOverride;
+
+      if (!manualOverride) {
+        if (mode === 'calc') state.calcIncludeStandby = !isSubsequentCall;
+        else state.targetIncludeStandby = !isSubsequentCall;
+      }
+
+      const included = mode === 'calc' ? state.calcIncludeStandby : state.targetIncludeStandby;
+      const banner = document.getElementById(`${mode}-repeat-banner`);
+      const textEl = document.getElementById(`${mode}-repeat-text`);
+      const btnEl = document.getElementById(`${mode}-ind-override-btn`);
+
+      if (isSubsequentCall || !included) {
+        banner.classList.remove('hidden');
+        const callNumber = existingCalls.length + 1;
+        if (!included) {
+          textEl.textContent = isSubsequentCall
+            ? `${callNumber}ª chiamata nel turno (${winInfo.label}): indennità già conteggiata, esclusa.`
+            : `Indennità esclusa manualmente per questo calcolo.`;
+          btnEl.textContent = 'Includi ind.';
+        } else {
+          textEl.textContent = `Indennità inclusa manualmente (già ${existingCalls.length} chiamat${existingCalls.length === 1 ? 'a' : 'e'} nello stesso turno).`;
+          btnEl.textContent = 'Escludi ind.';
+        }
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      return { winInfo, existingCalls, isSubsequentCall, included };
+    }
+
+    function toggleStandbyInclusion(mode) {
+      if (mode === 'calc') {
+        state.calcManualStandbyOverride = true;
+        state.calcIncludeStandby = !state.calcIncludeStandby;
+        refreshStandbyAutoState('calc');
+        if (state.calcCalculated || state.liveMode) computeAndRenderEarnings();
+      } else {
+        state.targetManualStandbyOverride = true;
+        state.targetIncludeStandby = !state.targetIncludeStandby;
+        refreshStandbyAutoState('target');
+        if (state.targetCalculated) computeAndRenderTargetExit();
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -587,6 +705,8 @@
 
       localStorage.setItem('turni_extra_settings_v4', JSON.stringify(settings));
       updateStandbyButtonLabels();
+      refreshStandbyAutoState('calc');
+      refreshStandbyAutoState('target');
       if (state.calcCalculated) computeAndRenderEarnings();
       if (state.targetCalculated) computeAndRenderTargetExit();
       showToast('Parametri salvati', '✓', false);
@@ -597,12 +717,15 @@
       localStorage.setItem('turni_extra_settings_v4', JSON.stringify(settings));
       populateSettingsInputs();
       updateStandbyButtonLabels();
+      refreshStandbyAutoState('calc');
+      refreshStandbyAutoState('target');
       if (state.calcCalculated) computeAndRenderEarnings();
       if (state.targetCalculated) computeAndRenderTargetExit();
       showToast('Valori predefiniti ripristinati', '✓', false);
     }
 
-    function getStandbyNet(hours) {
+    function getStandbyNet(hours, include = true) {
+      if (!include) return 0;
       return hours === 24 ? settings.indennita24Net : settings.indennita12Net;
     }
 
@@ -623,10 +746,31 @@
     }
 
     function handleDateChange(mode) {
+      if (mode === 'calc') state.calcManualStandbyOverride = false;
+      else state.targetManualStandbyOverride = false;
+
       const dateStr = document.getElementById(`${mode}-date`).value;
-      applyFestivoAndStandbyForDate(mode, isDateFestivo(dateStr));
+      const startStr = document.getElementById(`${mode}-start`).value;
+      const winInfo = getStandbyWindowInfo(dateStr, startStr);
+      const isFestivo = winInfo.hours === 24 || isDateFestivo(dateStr);
+
+      applyFestivoAndStandbyForDate(mode, isFestivo);
+      refreshStandbyAutoState(mode);
+
       if (mode === 'calc') clearCalcPreviewOnEdit();
       else clearTargetPreviewOnEdit();
+    }
+
+    function handleStartChange(mode) {
+      if (mode === 'calc') {
+        state.calcManualStandbyOverride = false;
+        refreshStandbyAutoState('calc');
+        clearCalcPreviewOnEdit();
+      } else {
+        state.targetManualStandbyOverride = false;
+        refreshStandbyAutoState('target');
+        clearTargetPreviewOnEdit();
+      }
     }
 
     function toggleManualFestivo(mode) {
@@ -720,6 +864,7 @@
     function clearCalcPreviewOnEdit() {
       if (state.liveMode) return;
       state.calcCalculated = false;
+      refreshStandbyAutoState('calc');
       document.getElementById('calc-net-total').textContent = '--,-- €';
       document.getElementById('calc-subline').innerHTML = 'Premi <strong>Calcola</strong> per vedere la stima.';
       document.getElementById('calc-diurno-time').textContent = '--';
@@ -750,9 +895,13 @@
     function setNowNoCalc(inputId) {
       document.getElementById(inputId).value = getCurrentTimeHHMM();
       if (inputId.startsWith('calc')) {
+        if (inputId === 'calc-start') state.calcManualStandbyOverride = false;
         if (inputId === 'calc-end' && state.liveMode) disableLiveMode();
+        refreshStandbyAutoState('calc');
         clearCalcPreviewOnEdit();
       } else {
+        if (inputId === 'target-start') state.targetManualStandbyOverride = false;
+        refreshStandbyAutoState('target');
         clearTargetPreviewOnEdit();
       }
     }
@@ -771,9 +920,12 @@
     }
 
     function computeAndRenderEarnings() {
+      const dateStr = document.getElementById('calc-date').value;
       const startStr = document.getElementById('calc-start').value;
       const endStr = document.getElementById('calc-end').value;
       if (!startStr || !endStr) return null;
+
+      const { winInfo, existingCalls, isSubsequentCall, included } = refreshStandbyAutoState('calc');
 
       const startMin = timeStrToMinutes(startStr);
       let endMin = timeStrToMinutes(endStr);
@@ -799,15 +951,19 @@
       }
 
       const totalMinutes = diurnoMins + fnMins + fnotteMins;
-      const standbyNet = getStandbyNet(state.calcStandby);
-      const standbyGross = settings.netFactor > 0 ? standbyNet / settings.netFactor : standbyNet;
+      const standbyNet = getStandbyNet(state.calcStandby, included);
+      const standbyGross = (included && settings.netFactor > 0) ? standbyNet / settings.netFactor : standbyNet;
 
       const totalGross = diurnoGross + fnGross + fnotteGross + standbyGross;
       const totalNet = (diurnoGross + fnGross + fnotteGross) * settings.netFactor + standbyNet;
 
       document.getElementById('calc-net-total').textContent = formatEuro(totalNet);
+      const indLabel = included
+        ? `Ind. ${formatEuro(standbyNet)}`
+        : (isSubsequentCall ? `Ind. 0,00 € (${existingCalls.length + 1}ª chiamata)` : 'Ind. 0,00 € (esclusa)');
+
       document.getElementById('calc-subline').innerHTML =
-        `Lordo <strong class="text-white">${formatEuro(totalGross)}</strong> • <strong class="text-emerald-300">${formatDuration(totalMinutes)}</strong>`;
+        `Lordo <strong class="text-white">${formatEuro(totalGross)}</strong> • <strong class="text-emerald-300">${formatDuration(totalMinutes)}</strong> • <span class="text-amber-300">${indLabel}</span>`;
 
       document.getElementById('calc-diurno-time').textContent = formatDuration(diurnoMins);
       document.getElementById('calc-diurno-net').textContent = formatEuro(diurnoGross * settings.netFactor);
@@ -821,7 +977,7 @@
       updateLiveGoalProgress(totalNet);
 
       return {
-        date: document.getElementById('calc-date').value,
+        date: dateStr,
         startStr,
         endStr,
         crossesMidnight,
@@ -830,6 +986,11 @@
         fnMins,
         fnotteMins,
         standbyHours: state.calcStandby,
+        standbyIncluded: included,
+        standbyWindowKey: winInfo.key,
+        standbyWindowLabel: winInfo.label,
+        isSubsequentCall,
+        callIndexInWindow: existingCalls.length + 1,
         note: document.getElementById('calc-note').value.trim(),
         totalGross,
         totalNet
@@ -885,6 +1046,7 @@
 
     function clearTargetPreviewOnEdit() {
       state.targetCalculated = false;
+      refreshStandbyAutoState('target');
       document.getElementById('target-exit-time').textContent = '--:--';
       document.getElementById('target-nextday-badge').classList.add('hidden');
       document.getElementById('target-total-dur').textContent = '--';
@@ -909,8 +1071,9 @@
       const targetNet = parseFloat(document.getElementById('target-amount').value);
       if (!startStr || isNaN(targetNet) || targetNet <= 0) return;
 
+      const { included } = refreshStandbyAutoState('target');
       const startMin = timeStrToMinutes(startStr);
-      const standbyNet = getStandbyNet(state.targetStandby);
+      const standbyNet = getStandbyNet(state.targetStandby, included);
 
       let currentNet = standbyNet;
       let elapsedMinutes = 0;
@@ -961,19 +1124,32 @@
       shifts.unshift({ id: Date.now(), ...data });
       localStorage.setItem('turni_extra_history_v4', JSON.stringify(shifts));
       document.getElementById('calc-note').value = '';
+      state.calcManualStandbyOverride = false;
+      refreshStandbyAutoState('calc');
       renderHistory();
-      showToast('Turno salvato nello storico!', '✓', true);
+
+      if (!data.standbyIncluded && data.isSubsequentCall) {
+        showToast(`${data.callIndexInWindow}ª chiamata nello stesso turno: indennità non ricalcolata`, '✓', true);
+      } else {
+        showToast('Turno salvato nello storico!', '✓', true);
+      }
     }
 
     function deleteShift(id) {
       const shifts = getSavedShifts().filter(s => s.id !== id);
       localStorage.setItem('turni_extra_history_v4', JSON.stringify(shifts));
+      refreshStandbyAutoState('calc');
+      refreshStandbyAutoState('target');
       renderHistory();
       showToast('Turno rimosso', '✓', false);
     }
 
     function clearAllHistory() {
       localStorage.removeItem('turni_extra_history_v4');
+      state.calcManualStandbyOverride = false;
+      state.targetManualStandbyOverride = false;
+      refreshStandbyAutoState('calc');
+      refreshStandbyAutoState('target');
       renderHistory();
       showToast('Storico svuotato', '✓', false);
     }
@@ -1025,7 +1201,9 @@
 
       container.innerHTML = shifts.map(s => {
         const dateFormatted = s.date ? s.date.split('-').reverse().join('/') : '--/--/----';
-        const sbBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Ind. ${s.standbyHours}h</span>`;
+        const sbBadge = s.standbyIncluded !== false
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Ind. ${s.standbyHours}h</span>`
+          : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300">Ind. 0€ (bis)</span>`;
         const noteText = s.note ? `<span class="block text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">${escapeHTML(s.note)}</span>` : '';
         return `
           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2">
@@ -1067,10 +1245,12 @@
         showToast('Nessun dato da esportare', '⚠️', false);
         return;
       }
-      const header = 'Data;Ingresso;Uscita;Minuti_Straordinario;Minuti_Diurni;Minuti_Festivo_o_Notturno;Minuti_Festivo_Notturno;Indennita_Ore;Lordo_EUR;Netto_EUR;Nota\n';
+      const header = 'Data;Ingresso;Uscita;Minuti_Straordinario;Minuti_Diurni;Minuti_Festivo_o_Notturno;Minuti_Festivo_Notturno;Indennita_Ore;Indennita_Applicata;Finestra_Reperibilita;Lordo_EUR;Netto_EUR;Nota\n';
       const rows = shifts.map(s => {
         const cleanNote = (s.note || '').replace(/;/g, ',');
-        return `${s.date};${s.startStr};${s.endStr};${s.totalMinutes};${s.diurnoMins || 0};${s.fnMins || 0};${s.fnotteMins || 0};${s.standbyHours};${s.totalGross.toFixed(2).replace('.', ',')};${s.totalNet.toFixed(2).replace('.', ',')};${cleanNote}`;
+        const cleanWin = (s.standbyWindowLabel || '').replace(/;/g, ',');
+        const indApplied = s.standbyIncluded !== false ? 'SI' : 'NO';
+        return `${s.date};${s.startStr};${s.endStr};${s.totalMinutes};${s.diurnoMins || 0};${s.fnMins || 0};${s.fnotteMins || 0};${s.standbyHours};${indApplied};${cleanWin};${s.totalGross.toFixed(2).replace('.', ',')};${s.totalNet.toFixed(2).replace('.', ',')};${cleanNote}`;
       }).join('\n');
 
       const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
@@ -1121,6 +1301,8 @@
             localStorage.setItem('turni_extra_history_v4', JSON.stringify(parsed.shifts));
             renderHistory();
           }
+          refreshStandbyAutoState('calc');
+          refreshStandbyAutoState('target');
           showToast('Backup ripristinato con successo', '✓', false);
         } catch (err) {
           showToast('File backup non valido', '⚠️', false);
@@ -1142,6 +1324,8 @@
           nav.className = 'flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 font-medium text-xs transition';
         }
       });
+      if (tabName === 'calc') refreshStandbyAutoState('calc');
+      if (tabName === 'target') refreshStandbyAutoState('target');
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
